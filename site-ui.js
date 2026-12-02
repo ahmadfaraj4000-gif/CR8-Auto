@@ -1,5 +1,43 @@
 (function () {
-  const consentKey = 'cr8-cookie-preference';
+  const consentKey = 'cr8-cookie-preference-v2';
+  const pixelId = '1546625833950389';
+  let advertisingEnabled = false;
+  let pageViewSent = false;
+
+  function setAdvertising(enabled) {
+    advertisingEnabled = enabled;
+    if (!enabled) {
+      if (window.fbq) window.fbq('consent', 'revoke');
+      return;
+    }
+
+    if (!window.fbq) {
+      const fbq = function () {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+        else fbq.queue.push(arguments);
+      };
+      fbq.queue = [];
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = '2.0';
+      window.fbq = window._fbq = fbq;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(script);
+      fbq('set', 'autoConfig', false, pixelId);
+      fbq('init', pixelId);
+    }
+    window.fbq('consent', 'grant');
+    if (!pageViewSent) {
+      window.fbq('track', 'PageView');
+      pageViewSent = true;
+    }
+  }
+
+  window.addEventListener('cr8-booking-saved', () => {
+    if (advertisingEnabled) window.fbq('track', 'Schedule');
+  });
 
   function addLegalLinks() {
     document.querySelectorAll('.footer').forEach((footer) => {
@@ -30,7 +68,7 @@
     notice.innerHTML = `
       <div class="cookie-copy">
         <h2 id="cookie-notice-title">Your privacy choices</h2>
-        <p id="cookie-notice-description">CR8 Autos uses essential browser storage to remember your preferences and support site features. Read our <a href="cookie-policy.html">Cookie Policy</a> for details.</p>
+        <p id="cookie-notice-description">CR8 Autos uses essential browser storage to remember your preferences and support site features. With your permission, Meta Pixel also measures page visits and completed bookings from our ads. Read our <a href="cookie-policy.html">Cookie Policy</a> for details.</p>
       </div>
       <div class="cookie-actions">
         <button class="cookie-accept" type="button" data-cookie-choice="accepted">Accept</button>
@@ -51,6 +89,7 @@
     const close = (choice) => {
       localStorage.setItem(consentKey, choice);
       notice.hidden = true;
+      setAdvertising(choice === 'accepted');
       if (returnFocus) {
         returnFocus.focus({ preventScroll: true });
         returnFocus = null;
@@ -64,7 +103,14 @@
       button.addEventListener('click', () => open(true));
     });
 
-    if (!localStorage.getItem(consentKey)) open();
+    const savedChoice = localStorage.getItem(consentKey);
+    if (savedChoice === 'accepted') setAdvertising(true);
+    else if (savedChoice !== 'essential') open();
+    window.addEventListener('storage', (event) => {
+      if (event.key === consentKey || event.key === null) {
+        setAdvertising(localStorage.getItem(consentKey) === 'accepted');
+      }
+    });
   }
 
   function init() {

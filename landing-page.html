@@ -33,6 +33,10 @@
     @media (min-width: 600px) { .page { margin: 24px; border-radius: 16px; box-shadow: 0 20px 70px #1818180d; } }
     @media (max-width: 599px) { .page { min-height: 100svh; padding-top: max(28px, env(safe-area-inset-top)); padding-bottom: max(16px, env(safe-area-inset-bottom)); } }
     @media (max-height: 590px) { .page { padding: 14px 20px max(10px, env(safe-area-inset-bottom)); } .logo { width: 145px; height: 80px; } nav { margin: 16px 0; gap: 10px; } .action { min-height: 58px; padding: 16px 12px; font-size: 17px; } .credit { padding-top: 10px; margin-top: 6px; } }
+  .cookie-notice { position: fixed; inset: auto 8px 8px; max-width: 520px; margin: auto; padding: 16px; background: white; border: 1px solid #aaa; box-shadow: 0 2px 14px #0003; }
+    .cookie-notice h2 { font-size: 18px; }
+    .cookie-notice p { font-size: 14px; }
+    .cookie-actions button, [data-cookie-settings] { padding: 8px; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -54,7 +58,9 @@
         <a class="phone" href="tel:+15184956876">(518) 495-6876</a>
       </address>
       <div class="credit"><a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">Powered by <strong>REIMAGE BUSINESS SOLUTIONS</strong></a></div>
+      <button type="button" data-cookie-settings>Cookie Settings</button>
     </footer>
   </main>
+<script src="site-ui.js?v=20261202" defer></script>
 </body>
 </html>

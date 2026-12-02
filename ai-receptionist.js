@@ -1017,8 +1017,10 @@
 
       const ok = await submitBooking();
 
-      if (ok) bot(r.success);
-      else bot(r.error);
+      if (ok) {
+        bot(r.success);
+        window.dispatchEvent(new Event('cr8-booking-saved'));
+      } else bot(r.error);
 
       resetFlow();
     }

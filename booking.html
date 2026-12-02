@@ -340,7 +340,7 @@ window.addEventListener('DOMContentLoaded', function() {
     bookedSlotsByDate = {};
     try {
       const start = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-01`;
-      const end = `${calYear}-${String(calMonth + 2).padStart(2, '0')}-01`;
+      const end = new Date(Date.UTC(calYear, calMonth + 1, 1)).toISOString().slice(0, 10);
       const { data, error } = await supabase
         .from('bookings')
         .select('appointment_date, appointment_time, status')
@@ -349,6 +349,7 @@ window.addEventListener('DOMContentLoaded', function() {
       if (error) throw error;
       if (data) {
         data.forEach(row => {
+          if (row.status === 'cancelled' || row.status === 'archived') return;
           if (!bookedSlotsByDate[row.appointment_date]) bookedSlotsByDate[row.appointment_date] = [];
           bookedSlotsByDate[row.appointment_date].push(normalizeBookingTime(row.appointment_time));
         });
@@ -531,6 +532,7 @@ window.addEventListener('DOMContentLoaded', function() {
       document.getElementById('bookProgressBar').style.width = '100%';
       document.getElementById('bookSuccessMsg').textContent = 'We look forward to seeing you!';
       document.getElementById('bookSuccess').style.display = 'block';
+      window.dispatchEvent(new Event('cr8-booking-saved'));
       
     } catch (err) {
       console.error('Booking failed:', err);
@@ -621,6 +623,6 @@ window.addEventListener('DOMContentLoaded', function() {
   console.log('Booking page ready');
 });
 </script>
-<script src="site-ui.js?v=20261022-3" defer></script>
+<script src="site-ui.js?v=20261202" defer></script>
 </body>
 </html>
