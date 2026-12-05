@@ -98,8 +98,8 @@ footer.shop-footer { display: block; clear: both; width: 100%; box-sizing: borde
   .foot-column { border-bottom: 1px solid var(--shop-line); }
   .shop-footer .foot-column h2 { margin: 0; font-size: 17px; }
   .shop-footer button.foot-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 12px 0; min-height: 48px; font: inherit; color: inherit; }
-  .foot-toggle::after { content: ""; width: 14px; height: 14px; flex: none; background: linear-gradient(currentColor,currentColor) center/12px 2px no-repeat, linear-gradient(currentColor,currentColor) center/2px 12px no-repeat; }
-  .foot-toggle[aria-expanded="true"]::after { background-size: 12px 2px, 0 0; }
+  .foot-toggle::after { content: "+"; flex: none; font: 500 20px/1 var(--shop-ui); }
+  .foot-toggle[aria-expanded="true"]::after { content: "−"; }
   .foot-column ul { gap: 0; padding-bottom: 12px; }
   .foot-groups a,.foot-groups button,.foot-credit a { min-height: 44px; display: inline-flex; align-items: center; }
   .foot-closing { justify-items: center; border: 0; margin: 0; text-align: center; }
@@ -154,6 +154,15 @@ body.site-page-booking .booking-section { padding: clamp(12px,4vw,48px) 12px !im
 body.site-page-booking .booking-inner { display: block !important; max-width: 590px !important; margin: auto; }
 body.site-page-booking #bookingCard { width: 100%; padding: 0 !important; }
 #bookingCard .form-header h1 { margin: 0 0 12px; font: 700 clamp(25px,3vw,36px)/1.2 var(--shop-display); color: #161616; }
+body.site-page-booking #bookingCard :is(.form-input,.form-select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  border-radius: 8px;
+  padding: 0 14px;
+  font: 400 16px/1.4 var(--shop-ui);
+}
 #bookingCard .cal-day { aspect-ratio: auto; height: 36px; padding: 0; }
 @media(max-width:640px) {
   body.site-page-booking #bookingCard { max-height: calc(100dvh - 76px - env(safe-area-inset-top)); overflow-y: auto; }
@@ -319,4 +328,35 @@ body.site-page .cal-nav .cal-nav-btn { width: auto; min-width: 48px; padding-inl
 }
 @media (max-width: 360px) {
   #damageEstimatorForm .estimate-progress { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+body.site-page #bookingCard select.form-select,
+body.site-page .damage-step select.form-select {
+  appearance: none;
+  padding-right: 38px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23444744' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-position: right 12px center !important;
+  background-repeat: no-repeat !important;
+}
+@supports (appearance: base-select) {
+  @media (pointer: fine) {
+    body.site-page #bookingCard select.form-select, #bookingCard select.form-select::picker(select) {
+      appearance: base-select;
+    }
+    #bookingCard select.form-select::picker-icon { display: none; }
+    #bookingCard select.form-select::picker(select) {
+      box-sizing: border-box;
+      width: anchor-size(width);
+      max-height: min(40vh, 320px);
+      overflow-y: auto;
+      background: white;
+      color: #1a1c1a;
+      border: 1px solid #bfc4bd;
+      border-radius: 8px;
+      padding: 4px;
+      font: 400 16px/1.4 var(--shop-ui);
+    }
+    #bookingCard option { padding: 7px 10px; border-radius: 4px; }
+    #bookingCard option:is(:hover,:focus-visible,:checked) { background-color: #efefed !important; }
+  }
 }
