@@ -58,24 +58,33 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta property="og:image" content="https://cr8autos.com/cr8-autos-storefront-sign.webp"/>
 <meta name="twitter:image" content="https://cr8autos.com/cr8-autos-storefront-sign.webp"/>
+<link rel="stylesheet" href="design.css?v=20261205-5">
 </head>
 <body class="site-page site-page-auto-body-work-watervliet-ny">
 
-<nav class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html" aria-label="CR8 Autos Home">
-    <img src="logo-footer-transparent.png" alt="CR8 Autos auto body and mechanic shop"/>
-  </a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="booking.html">Book Appointment</a></li>
-    <li><a href="auto-body-work-watervliet-ny.html">Auto Body</a></li>
-    <li><a href="index.html#mechanic-services">Mechanic Services</a></li>
-    <li><a href="whyus.html">Why Us?</a></li>
-    <li><a href="careers.html">Careers</a></li>
-    <li><a href="index.html#damage-estimator" class="nav-cta">Online Estimate</a></li>
-  </ul>
-</nav>
+<!-- shared header -->
+<header class="shop-header" id="navbar">
+  <a class="brand-link" href="index.html" aria-label="CR8 Autos home"><img src="logo-footer-transparent.png" width="348" height="192" alt="CR8 Autos"></a>
+  <nav class="shop-nav" id="navLinks" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="booking.html">Book Appointment</a>
+    <a aria-current="page" href="auto-body-work-watervliet-ny.html">Auto Body</a>
+    <a href="index.html#mechanic-services">Mechanic Services</a>
+  </nav>
+  <template id="mobile-only-links">
+    <a href="whyus.html">Why Us?</a>
+    <a href="careers.html">Careers</a>
+  </template>
+  <div class="header-controls">
+  <div class="shop-social">
+    <a href="https://www.instagram.com/cr8autos/" aria-label="CR8 Autos on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/cr8autos/" aria-label="CR8 Autos on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4a21 21 0 0 0-2.7-.2c-2.8 0-4.7 1.7-4.7 4.8v2.5H7.2V13h3.1v9z"/></svg></a>
+  </div>
+  <a class="shop-pill header-estimate" href="index.html#damage-estimator">Get an estimate</a>
+  <button class="shop-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="shop-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<!-- end header -->
 
 <section class="seo-hero">
   <div class="seo-hero-inner">
@@ -83,7 +92,7 @@
     <h1 class="seo-title">Auto Body Work<br><span>Collision, Rust & Welding</span></h1>
     <p class="seo-sub">CR8 Autos provides serious auto body work in Watervliet, NY — from collision repair and frame straightening to rust repair, rocker panel replacement, undercoating, welding, truck bed restoration, paint refinishing, glass replacement, and insurance estimates.</p>
     <div class="hero-btns">
-      <a href="index.html#damage-estimator" class="btn btn-red"><i class="fas fa-camera"></i> Upload Damage Photos</a>
+      <a href="index.html#damage-estimator" class="btn btn-red"><i class="fas fa-camera"></i> Get an estimate</a>
       <a href="booking.html" class="btn btn-red"><i class="fas fa-calendar-check"></i> Book Appointment</a>
       <a href="tel:15184956876" class="btn btn-outline"><i class="fas fa-phone"></i> Call (518) 495-6876</a>
     </div>
@@ -139,7 +148,7 @@
         <span>Watervliet</span><span>Albany</span><span>Troy</span><span>Cohoes</span><span>Green Island</span><span>Colonie</span><span>Schenectady</span><span>Capital Region</span>
       </div>
       <div class="hero-btns auto-body-work-watervliet-ny-utility-1">
-        <a href="booking.html" class="btn btn-red">Book Auto Body Estimate</a>
+        <a href="booking.html" class="btn btn-red">Book an Appointment</a>
         <a href="index.html#mechanic-services" class="btn btn-outline">View Mechanic Services</a>
       </div>
     </div>
@@ -159,12 +168,53 @@
   </div>
 </section>
 
-<footer class="footer">
-  <p><strong>CR8 Autos</strong> · 2603 2nd Ave, Watervliet, NY 12189 · <a href="tel:15184956876">(518) 495-6876</a></p>
-  <p><a href="index.html">Home</a> · <a href="booking.html">Book Appointment</a> · <a href="auto-body-work-watervliet-ny.html">Auto Body Work</a> · <a href="index.html#mechanic-services">Mechanic Services</a></p>
+<!-- shared footer -->
+<footer class="shop-footer" id="contact-section">
+  <div class="foot-groups">
+    <section class="foot-column">
+      <h2>Repair services</h2>
+      <ul id="footer-repairs">
+        <li><a href="auto-body-work-watervliet-ny.html">Collision and auto body repair</a></li>
+        <li><a href="index.html#mechanic-services">Mechanic services</a></li>
+        <li><a href="index.html#brakes-rotors">Brakes &amp; rotors</a></li>
+        <li><a href="index.html#battery-replacement">Battery replacement</a></li>
+        <li><a href="index.html#suspension-shock-mounts">Suspension</a></li>
+        <li><a href="3-reasons-why-minor-bumper-damage-should-not-be-ignored.html">Why minor bumper damage matters</a></li>
+      </ul>
+    </section>
+    <section class="foot-column">
+      <h2>Appointments &amp; estimates</h2>
+      <ul id="footer-appointments">
+        <li><a href="booking.html">Book an appointment</a></li>
+        <li><a href="index.html#damage-estimator">Get an estimate</a></li>
+        <li><a href="tel:+15184956876">(518) 495-6876</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=2603+2nd+Ave+Watervliet+NY+12189">Get directions</a></li>
+      </ul>
+    </section>
+    <section class="foot-column">
+      <h2>Our shop</h2>
+      <ul id="footer-shop">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="landing-page.html">Shop quick links</a></li>
+      </ul>
+    </section>
+    <section class="foot-column">
+      <h2>Legal &amp; privacy</h2>
+      <ul id="footer-legal">
+        <li><a href="privacy-policy.html">Privacy policy</a></li>
+        <li><a href="terms-of-use.html">Terms of use</a></li>
+        <li><a href="cookie-policy.html">Cookie policy</a></li>
+        <li><button type="button" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </section>
+  </div>
+  <div class="foot-closing"><div class="foot-brand"><a class="brand-link" href="index.html" aria-label="CR8 Autos home"><img src="logo-header-transparent.png" width="348" height="192" alt="CR8 Autos"></a><span>© <span id="yr">2026</span> CR8 Autos</span></div>
+    <span class="foot-credit">Powered by <a href="https://reimagebs.com/">REIMAGE BUSINESS SOLUTIONS</a></span>
+  </div>
 </footer>
+<!-- end footer -->
 
-<script src="script.js?v=20261022-1"></script>
-<script src="site-ui.js?v=20261202" defer></script>
+<script src="script.js?v=20261205-2"></script>
+<script src="site-ui.js?v=20261205-5" defer></script>
 </body>
 </html>

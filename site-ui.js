@@ -39,22 +39,117 @@
     if (advertisingEnabled) window.fbq('track', 'Schedule');
   });
 
-  function addLegalLinks() {
-    document.querySelectorAll('.footer').forEach((footer) => {
-      if (footer.querySelector('.footer-legal')) return;
+  function initMenu() {
+    const header = document.querySelector('.shop-header');
+    const trigger = header.querySelector('.shop-toggle');
+    const menu = document.createElement('dialog');
+    menu.id = 'shop-menu';
+    menu.setAttribute('aria-label', 'Site menu');
+    const bar = document.createElement('div');
+    bar.className = 'menu-bar';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'menu-close';
+    close.setAttribute('aria-label', 'Close navigation');
+    const menuLogo = header.querySelector('.brand-link').cloneNode(true);
+    menuLogo.querySelector('img').src = 'logo-header-transparent.png';
+    bar.append(menuLogo, close);
+    const content = document.createElement('div');
+    content.className = 'menu-content';
+    const nav = header.querySelector('nav').cloneNode(true);
+    nav.removeAttribute('id');
+    nav.className = 'menu-links';
+    nav.append(header.querySelector('#mobile-only-links').content.cloneNode(true));
+    content.append(nav, header.querySelector('.header-estimate').cloneNode(true));
+    content.append(header.querySelector('.shop-social').cloneNode(true));
+    menu.append(bar, content);
+    document.body.append(menu);
 
-      const nav = document.createElement('nav');
-      nav.className = 'footer-legal';
-      nav.setAttribute('aria-label', 'Legal');
-      nav.innerHTML = [
-        '<a href="privacy-policy.html">Privacy Policy</a>',
-        '<a href="terms-of-use.html">Terms of Use</a>',
-        '<a href="cookie-policy.html">Cookie Policy</a>',
-        '<button type="button" data-cookie-settings>Cookie Settings</button>'
-      ].join('');
+    function alignClose() {
+      const rect = trigger.getBoundingClientRect();
+      close.style.left = (rect.left + rect.width / 2) + 'px';
+      close.style.top = (rect.top + rect.height / 2) + 'px';
+    }
+    function dismiss() {
+      menu.close();
+      document.documentElement.classList.remove('menu-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus({ preventScroll: true });
+    }
+    trigger.addEventListener('click', () => {
+      alignClose();
+      menu.showModal();
+      document.documentElement.classList.add('menu-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      close.focus({ preventScroll: true });
+    });
+    close.addEventListener('click', dismiss);
+    menu.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+    menu.addEventListener('click', event => { if (event.target.closest('a')) dismiss(); });
+    menu.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const controls = menu.querySelectorAll('a, button');
+      const first = controls[0], last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (!menu.open) return;
+      if (trigger.offsetWidth) alignClose();
+      else dismiss();
+    });
+  }
 
-      const target = footer.querySelector('.footer-inner') || footer;
-      target.appendChild(nav);
+  function initFooter() {
+    const mobile = matchMedia('(max-width: 640px)');
+    const columns = document.querySelectorAll('.foot-column');
+    function update() {
+      columns.forEach(column => {
+        const heading = column.querySelector('h2');
+        const links = column.querySelector('ul');
+        const existing = heading.querySelector('button');
+        if (!mobile.matches) {
+          if (existing) heading.textContent = existing.textContent;
+          links.hidden = false;
+          return;
+        }
+        if (existing) return;
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'foot-toggle';
+        toggle.textContent = heading.textContent;
+        toggle.setAttribute('aria-controls', links.id);
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', () => {
+          links.hidden = !links.hidden;
+          toggle.setAttribute('aria-expanded', String(!links.hidden));
+        });
+        heading.replaceChildren(toggle);
+        links.hidden = true;
+      });
+    }
+    update();
+    mobile.addEventListener('change', update);
+  }
+
+  function initMotion() {
+    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => {
+        if (isIntersecting) {
+          target.classList.remove('await-reveal');
+          observer.unobserve(target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.fade-up, .visit-panel').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight || el.contains(document.activeElement)) return;
+      el.style.setProperty('--delay', (Array.from(el.parentNode.children).indexOf(el) % 3) * 90 + 'ms');
+      el.classList.add('await-reveal');
+      observer.observe(el);
     });
   }
 
@@ -68,15 +163,18 @@
     notice.innerHTML = `
       <div class="cookie-copy">
         <h2 id="cookie-notice-title">Your privacy choices</h2>
-        <p id="cookie-notice-description">CR8 Autos uses essential browser storage to remember your preferences and support site features. With your permission, Meta Pixel also measures page visits and completed bookings from our ads. Read our <a href="cookie-policy.html">Cookie Policy</a> for details.</p>
+        <p id="cookie-notice-description">We save your choice. Allow Meta Pixel to measure visits and bookings from ads? Read our <a href="cookie-policy.html">Cookie Policy</a>.</p>
       </div>
       <div class="cookie-actions">
-        <button class="cookie-accept" type="button" data-cookie-choice="accepted">Accept</button>
-        <button type="button" data-cookie-choice="essential">Essential only</button>
+        <button type="button" data-cookie-choice="accepted">Accept optional</button>
+        <button type="button" data-cookie-choice="essential">Reject optional</button>
       </div>
     `;
     notice.hidden = true;
     document.body.appendChild(notice);
+    new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--consent-space', notice.hidden ? '0px' : (notice.offsetHeight + 18) + 'px');
+    }).observe(notice);
 
     let returnFocus = null;
     const open = (fromSettings = false) => {
@@ -114,18 +212,10 @@
   }
 
   function init() {
-    addLegalLinks();
+    initMenu();
+    initFooter();
+    initMotion();
     buildCookieNotice();
-    if (document.body.classList.contains('site-page-legal')) {
-      const menuButton = document.getElementById('menuBtn');
-      const menu = document.getElementById('navLinks');
-      if (menuButton && menu) {
-        menuButton.addEventListener('click', () => {
-          const open = menu.classList.toggle('open');
-          menuButton.setAttribute('aria-expanded', String(open));
-        });
-      }
-    }
     document.querySelectorAll('#yr').forEach((year) => {
       year.textContent = new Date().getFullYear();
     });

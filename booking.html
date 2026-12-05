@@ -21,115 +21,73 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta property="og:image" content="https://cr8autos.com/cr8-autos-storefront-sign.webp"/>
 <meta name="twitter:image" content="https://cr8autos.com/cr8-autos-storefront-sign.webp"/>
+<link rel="stylesheet" href="design.css?v=20261205-5">
 </head>
 <body class="site-page site-page-booking">
 
 <!-- NAVBAR -->
-<nav class="navbar" id="navbar">
-  <a class="nav-logo" href="index.html" aria-label="CR8 Autos Home">
-    <img src="logo-footer-transparent.png" alt="CR8 Autos auto body and mechanic shop"/>
-  </a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="booking.html" class="current">Book Appointment</a></li>
-    <li><a href="auto-body-work-watervliet-ny.html">Auto Body</a></li>
-    <li><a href="index.html#mechanic-services">Mechanic Services</a></li>
-    <li><a href="whyus.html">Why Us?</a></li>
-    <li><a href="careers.html">Careers</a></li>
-    <li><a href="index.html#damage-estimator" class="nav-cta">Online Estimate</a></li>
-  </ul>
-</nav>
+<!-- shared header -->
+<header class="shop-header" id="navbar">
+  <a class="brand-link" href="index.html" aria-label="CR8 Autos home"><img src="logo-footer-transparent.png" width="348" height="192" alt="CR8 Autos"></a>
+  <nav class="shop-nav" id="navLinks" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a aria-current="page" href="booking.html">Book Appointment</a>
+    <a href="auto-body-work-watervliet-ny.html">Auto Body</a>
+    <a href="index.html#mechanic-services">Mechanic Services</a>
+  </nav>
+  <template id="mobile-only-links">
+    <a href="whyus.html">Why Us?</a>
+    <a href="careers.html">Careers</a>
+  </template>
+  <div class="header-controls">
+  <div class="shop-social">
+    <a href="https://www.instagram.com/cr8autos/" aria-label="CR8 Autos on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.facebook.com/cr8autos/" aria-label="CR8 Autos on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 22v-9h3l.5-3.5H14V7.3c0-1 .3-1.8 1.8-1.8h1.9V2.4a21 21 0 0 0-2.7-.2c-2.8 0-4.7 1.7-4.7 4.8v2.5H7.2V13h3.1v9z"/></svg></a>
+  </div>
+  <a class="shop-pill header-estimate" href="index.html#damage-estimator">Get an estimate</a>
+  <button class="shop-toggle" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="shop-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<!-- end header -->
 
 <!-- HERO BANNER -->
-<section class="booking-hero">
-  <div class="booking-hero-grid"></div>
-  <div class="booking-hero-inner">
-    <div class="booking-hero-tag"><span>Watervliet, New York</span></div>
-    <h1>Book Your <span>Appointment</span></h1>
-    <p>Request diagnostics, battery replacement, brakes and rotors, suspension and shock mount repair, or auto body work. Select a service, date, and time; our team will contact you to confirm. Have visible body damage? <a href="index.html#damage-estimator">Upload photos for an online estimate review</a> before deciding whether to open an insurance claim.</p>
-  </div>
-</section>
+
 
 <!-- BOOKING CONTENT -->
 <section class="booking-section">
   <div class="booking-inner">
 
-    <!-- SIDEBAR -->
-    <div class="booking-sidebar">
-      <div class="sidebar-block">
-        <div class="sidebar-label">Contact Us</div>
-        <div class="contact-row">
-          <div class="contact-icon"><i class="fas fa-phone"></i></div>
-          <div>
-            <div class="contact-label">Phone</div>
-            <div class="contact-val"><a href="tel:5184956876">(518) 495-6876</a></div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-          <div>
-            <div class="contact-label">Address</div>
-            <div class="contact-val">
-              <a href="https://www.google.com/maps/search/?api=1&query=2603+2nd+Ave+Watervliet+NY+12189" target="_blank" rel="noopener">
-                2603 2nd Ave, Watervliet, NY 12189
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sidebar-block">
-        <div class="sidebar-label">Hours</div>
-        <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">9:00 AM – 6:00 PM</span></div>
-        <div class="hours-row"><span class="day">Saturday</span><span class="time">Closed</span></div>
-        <div class="hours-row"><span class="day">Sunday</span><span class="time">Closed</span></div>
-      </div>
-
-      <div class="sidebar-block">
-        <div class="policy-note">
-          <strong>Walk-ins welcome</strong> for free estimates. Booked appointments get priority scheduling.<br><br>
-          Need immediate help? Call us at <a class="booking-utility-1" href="tel:5184956876">(518) 495-6876</a>.
-        </div>
-      </div>
-
-      <div class="sidebar-block">
-        <div class="sidebar-label">We Serve</div>
-        <p class="booking-utility-2">Watervliet · Albany · Troy · Cohoes · Green Island · Colonie · Schenectady, NY</p>
-      </div>
-    </div>
-
     <!-- BOOKING FORM CARD -->
     <div class="booking-form-card" id="bookingCard">
       <div class="form-header">
-        <div class="step-label" id="bookStepLabel">STEP 1 OF 2</div>
-        <div class="step-title" id="bookStepTitle">Your Information</div>
+        <h1>Book an appointment</h1>
+        <h2 class="booking-subtitle" id="bookStepTitle" aria-live="polite">1 of 2 · Your appointment details</h2>
       </div>
 
-      <div class="book-progress">
-        <div class="book-progress-bar booking-utility-3" id="bookProgressBar"></div>
-      </div>
+
 
       <div class="form-body">
         <!-- STEP 1 -->
         <div id="bookStep1">
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Your Name</label>
-              <input class="form-input" type="text" placeholder="John Smith" id="bName"/>
+              <label class="form-label" for="bName">Your name</label>
+              <input class="form-input" type="text" placeholder="John Smith" id="bName" autocomplete="name" required/>
             </div>
             <div class="form-group">
-              <label class="form-label">Phone Number</label>
-              <input class="form-input" type="tel" placeholder="(518) 000-0000" id="bPhone"/>
+              <label class="form-label" for="bPhone">Phone</label>
+              <input class="form-input" type="tel" placeholder="(518) 000-0000" id="bPhone" autocomplete="tel" required/>
             </div>
           </div>
+          <div class="form-group"><label class="form-label" for="bEmail">Email</label>
+            <input class="form-input" id="bEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
           <div class="form-group">
-            <label class="form-label" id="bCarLabel">Vehicle (Year, Make, Model)</label>
-            <input class="form-input" type="text" placeholder="e.g. 2019 Toyota Camry" id="bCar"/>
+            <label class="form-label" for="bCar" id="bCarLabel">Vehicle (Year, Make, Model)</label>
+            <input class="form-input" type="text" placeholder="e.g. 2019 Toyota Camry" id="bCar" required/>
           </div>
           <div class="form-group">
-            <label class="form-label">Service Needed</label>
-            <select class="form-select" id="bService">
+            <label class="form-label" for="bService">Service</label>
+            <select class="form-select" id="bService" required>
               <option value="">Select a service...</option>
               <optgroup label="── Collision &amp; Body Repair ──">
                 <option>Collision Damage Repair</option>
@@ -163,21 +121,26 @@
               </optgroup>
             </select>
           </div>
-          <div class="form-group">
-            <label class="form-label">Additional Details</label>
-            <textarea class="form-textarea" placeholder="Any additional information about your vehicle or the service needed..." id="bDetails" rows="3"></textarea>
-          </div>
+          <details class="booking-notes"><summary>Add notes (optional)</summary>
+            <label class="form-label" for="bDetails">Notes</label>
+            <textarea class="form-textarea" placeholder="Any additional information about your vehicle or the service needed..." id="bDetails" rows="2"></textarea>
+          </details>
           <button class="btn btn-red booking-utility-4" onclick="bookGoStep2()">
-            Next: Pick a Date &amp; Time <i class="fas fa-arrow-right booking-utility-5"></i>
+            Choose a date and time
           </button>
         </div>
 
         <!-- STEP 2: Calendar -->
         <div class="booking-utility-6" id="bookStep2">
+          <div class="compact-date">
+            <label class="form-label" for="appointmentDay">Preferred weekday</label>
+            <input class="form-input" id="appointmentDay" type="date">
+            <p id="dayFeedback" role="status"></p>
+          </div>
           <div class="cal-nav">
-            <button class="cal-nav-btn" onclick="calPrevMonth()"><i class="fas fa-chevron-left"></i></button>
+            <button class="cal-nav-btn" aria-label="Previous month" onclick="calPrevMonth()">Previous</button>
             <span class="cal-month-label" id="calMonthLabel"></span>
-            <button class="cal-nav-btn" onclick="calNextMonth()"><i class="fas fa-chevron-right"></i></button>
+            <button class="cal-nav-btn" aria-label="Next month" onclick="calNextMonth()">Next</button>
           </div>
           <div class="cal-grid-header">
             <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
@@ -186,13 +149,14 @@
           <div class="booking-utility-6" id="calTimeSection">
             <div class="cal-time-title">Available Times — <span id="calSelectedDateLabel"></span></div>
             <div class="cal-time-grid" id="calTimeGrid"></div>
+            <select class="form-select compact-time" id="appointmentTime" aria-label="Available appointment times"></select>
           </div>
           <div class="cal-footer">
-            <button class="btn btn-outline booking-utility-7" onclick="bookGoStep1(true)">
-              <i class="fas fa-arrow-left"></i> Back
+            <button class="btn btn-outline booking-utility-7" onclick="bookGoStep1(false)">
+ Back
             </button>
             <button class="btn btn-red booking-utility-8" id="bookConfirmBtn" onclick="submitBook()">
-              <i class="fas fa-calendar-check"></i> Confirm Appointment
+              <i class="fas fa-calendar-check"></i> Request appointment
             </button>
           </div>
         </div>
@@ -217,57 +181,51 @@
 </section>
 
 <!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="booking-utility-10">
-        <img class="booking-utility-11" src="logo.png" alt="CR8 Autos"/>      
-        </div>
-        <p>Auto body and mechanic shop in Watervliet, NY. Collision repair, diagnostics, battery replacement, brakes and rotors, suspension, and shock mounts for the Capital Region.</p>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Collision &amp; Body</div>
-        <ul>
-          <li><a href="index.html#services-section">Collision Repair</a></li>
-          <li><a href="index.html#services-section">Rust Treatment</a></li>
-          <li><a href="index.html#services-section">Undercoating</a></li>
-          <li><a href="index.html#services-section">Rocker Panels</a></li>
-          <li><a href="index.html#services-section">Welding</a></li>
-          <li><a href="index.html#services-section">Truck Bed Restoration</a></li>
-          <li><a href="index.html#services-section">Insurance Estimates</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Mechanic Services</div>
-        <ul>
-          <li><a href="index.html#diagnostics">Engine Diagnostics</a></li>
-          <li><a href="index.html#brakes-rotors">Brakes &amp; Rotors</a></li>
-          <li><a href="index.html#battery-replacement">Battery Replacement</a></li>
-          <li><a href="index.html#suspension-shock-mounts">Suspension &amp; Shock Mounts</a></li>
-          <li><a href="index.html#cooling-system">Cooling System</a></li>
-          <li><a href="index.html#inspection-prep">Inspection Prep</a></li>
-          <li><a href="index.html#exhaust-repair">Exhaust Repair</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Contact</div>
-        <address class="booking-utility-12">
-          <ul>
-            <li><a href="tel:5184956876">(518) 495-6876</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&query=2603+2nd+Ave+Watervliet+NY+12189" target="_blank" rel="noopener">2603 2nd Ave</a></li>
-            <li><a href="https://www.google.com/maps/search/?api=1&query=2603+2nd+Ave+Watervliet+NY+12189" target="_blank" rel="noopener">Watervliet, NY 12189</a></li>
-            <li>Mon–Fri: 9AM–6PM</li>
-          </ul>
-        </address>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© <span id="yr"></span> CR8 Autos Body Shop &amp; Repair. All rights reserved.</span>
-      <span class="booking-utility-13">Powered by <a class="booking-utility-14" href="https://reimagebs.com" target="_blank">RE IMAGE Business Solutions</a></span>
-    </div>
+<!-- shared footer -->
+<footer class="shop-footer" id="contact-section">
+  <div class="foot-groups">
+    <section class="foot-column">
+      <h2>Repair services</h2>
+      <ul id="footer-repairs">
+        <li><a href="auto-body-work-watervliet-ny.html">Collision and auto body repair</a></li>
+        <li><a href="index.html#mechanic-services">Mechanic services</a></li>
+        <li><a href="index.html#brakes-rotors">Brakes &amp; rotors</a></li>
+        <li><a href="index.html#battery-replacement">Battery replacement</a></li>
+        <li><a href="index.html#suspension-shock-mounts">Suspension</a></li>
+        <li><a href="3-reasons-why-minor-bumper-damage-should-not-be-ignored.html">Why minor bumper damage matters</a></li>
+      </ul>
+    </section>
+    <section class="foot-column">
+      <h2>Appointments &amp; estimates</h2>
+      <ul id="footer-appointments">
+        <li><a href="booking.html">Book an appointment</a></li>
+        <li><a href="index.html#damage-estimator">Get an estimate</a></li>
+        <li><a href="tel:+15184956876">(518) 495-6876</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=2603+2nd+Ave+Watervliet+NY+12189">Get directions</a></li>
+      </ul>
+    </section>
+    <section class="foot-column">
+      <h2>Our shop</h2>
+      <ul id="footer-shop">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="landing-page.html">Shop quick links</a></li>
+      </ul>
+    </section>
+    <section class="foot-column">
+      <h2>Legal &amp; privacy</h2>
+      <ul id="footer-legal">
+        <li><a href="privacy-policy.html">Privacy policy</a></li>
+        <li><a href="terms-of-use.html">Terms of use</a></li>
+        <li><a href="cookie-policy.html">Cookie policy</a></li>
+        <li><button type="button" data-cookie-settings>Cookie settings</button></li>
+      </ul>
+    </section>
+  </div>
+  <div class="foot-closing"><div class="foot-brand"><a class="brand-link" href="index.html" aria-label="CR8 Autos home"><img src="logo-header-transparent.png" width="348" height="192" alt="CR8 Autos"></a><span>© <span id="yr">2026</span> CR8 Autos</span></div>
+    <span class="foot-credit">Powered by <a href="https://reimagebs.com/">REIMAGE BUSINESS SOLUTIONS</a></span>
   </div>
 </footer>
+<!-- end footer -->
 
 <!-- SINGLE SCRIPT TAG - ALL CODE HERE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -306,7 +264,7 @@ window.addEventListener('DOMContentLoaded', function() {
     const raw = String(value || '').trim().toUpperCase();
     if (!raw) return '';
 
-    const match = raw.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/);
+    const match = raw.match(/^(\d{1,2})(?::(\d{2})(?::\d{2})?)?\s*(AM|PM)?$/);
     if (!match) return raw;
 
     let hour = Number(match[1]);
@@ -386,7 +344,8 @@ window.addEventListener('DOMContentLoaded', function() {
     
     // Days
     for (let d = 1; d <= daysInMonth; d++) {
-      const day = document.createElement('div');
+      const day = document.createElement('button');
+      day.type = 'button';
       day.className = 'cal-day';
       day.textContent = d;
       
@@ -397,6 +356,7 @@ window.addEventListener('DOMContentLoaded', function() {
       
       if (thisDate < today || dayOfWeek === 0 || dayOfWeek === 6) {
         day.classList.add('cal-day-disabled');
+        day.disabled = true;
       } else {
         if (thisDate.getTime() === today.getTime()) day.classList.add('cal-day-today');
         if (calSelectedDate === dateKey) day.classList.add('cal-day-selected');
@@ -404,6 +364,7 @@ window.addEventListener('DOMContentLoaded', function() {
         const bookedTimes = bookedSlotsByDate[dateKey] || [];
         if (bookedTimes.length >= TIME_SLOTS.length) {
           day.classList.add('cal-day-disabled');
+        day.disabled = true;
         } else {
           day.onclick = (function(dKey, dayNum) {
             return function() { selectDate(dKey, dayNum); };
@@ -418,6 +379,7 @@ window.addEventListener('DOMContentLoaded', function() {
   
   // Select date
   function selectDate(dateKey, dayNum) {
+    document.getElementById('appointmentDay').value = dateKey;
     calSelectedDate = dateKey;
     calSelectedTime = null;
     document.getElementById('bookConfirmBtn').style.display = 'none';
@@ -430,13 +392,20 @@ window.addEventListener('DOMContentLoaded', function() {
     const dateObj = new Date(calYear, calMonth, dayNum);
     document.getElementById('calSelectedDateLabel').textContent = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     
+    const timeSelect = document.getElementById('appointmentTime');
+    timeSelect.replaceChildren(new Option('Select a time', ''));
     TIME_SLOTS.forEach(slot => {
-      const slotEl = document.createElement('div');
+      const option = new Option(slot, slot);
+      option.disabled = bookedTimes.includes(normalizeBookingTime(slot));
+      timeSelect.add(option);
+      const slotEl = document.createElement('button');
+      slotEl.type = 'button';
       slotEl.className = 'cal-time-slot';
       slotEl.textContent = slot;
 
       if (bookedTimes.includes(normalizeBookingTime(slot))) {
         slotEl.classList.add('cal-time-booked');
+        slotEl.disabled = true;
       } else {
         slotEl.onclick = () => selectTime(slot, slotEl);
         slotEl.style.cursor = 'pointer';
@@ -451,7 +420,8 @@ window.addEventListener('DOMContentLoaded', function() {
   function selectTime(slot, el) {
     calSelectedTime = slot;
     document.querySelectorAll('.cal-time-slot').forEach(s => s.classList.remove('cal-time-selected'));
-    el.classList.add('cal-time-selected');
+    el?.classList.add('cal-time-selected');
+    document.getElementById('appointmentTime').value = slot;
     document.getElementById('bookConfirmBtn').style.display = 'inline-flex';
   }
   
@@ -512,7 +482,8 @@ window.addEventListener('DOMContentLoaded', function() {
       const bookingPayload = {
         name: document.getElementById('bName').value.trim(),
         phone: document.getElementById('bPhone').value.trim(),
-        email: null,
+        email: document.getElementById('bEmail').value.trim(),
+        vehicle: document.getElementById('bCar').value.trim(),
         service,
         appointment_date: calSelectedDate,
         appointment_time: normalizeBookingTime(calSelectedTime),
@@ -527,10 +498,8 @@ window.addEventListener('DOMContentLoaded', function() {
       if (error) throw error;
       
       document.getElementById('bookStep2').style.display = 'none';
-      document.getElementById('bookStepLabel').textContent = 'CONFIRMED';
-      document.getElementById('bookStepTitle').textContent = 'Appointment Booked!';
-      document.getElementById('bookProgressBar').style.width = '100%';
-      document.getElementById('bookSuccessMsg').textContent = 'We look forward to seeing you!';
+      document.getElementById('bookStepTitle').textContent = 'Appointment requested';
+      document.getElementById('bookSuccessMsg').textContent = 'Our team will contact you to confirm your appointment.';
       document.getElementById('bookSuccess').style.display = 'block';
       window.dispatchEvent(new Event('cr8-booking-saved'));
       
@@ -548,6 +517,7 @@ window.addEventListener('DOMContentLoaded', function() {
     if (reset) {
       document.getElementById('bName').value = '';
       document.getElementById('bPhone').value = '';
+      document.getElementById('bEmail').value = '';
       document.getElementById('bCar').value = '';
       document.getElementById('bDetails').value = '';
       document.getElementById('bService').selectedIndex = 0;
@@ -560,9 +530,7 @@ window.addEventListener('DOMContentLoaded', function() {
     document.getElementById('bookStep1').style.display = 'block';
     document.getElementById('bookStep2').style.display = 'none';
     document.getElementById('bookSuccess').style.display = 'none';
-    document.getElementById('bookStepLabel').textContent = 'STEP 1 OF 2';
-    document.getElementById('bookStepTitle').textContent = 'Your Information';
-    document.getElementById('bookProgressBar').style.width = '50%';
+    document.getElementById('bookStepTitle').textContent = '1 of 2 · Your appointment details';
   };
   
   window.bookGoStep2 = async function() {
@@ -571,6 +539,7 @@ window.addEventListener('DOMContentLoaded', function() {
     const car = document.getElementById('bCar').value.trim();
     const service = document.getElementById('bService').value;
     
+    if (!document.getElementById('bEmail').reportValidity()) return;
     if (!name || !phone || !car || !service) {
       alert('Please fill in all required fields.');
       return;
@@ -578,11 +547,17 @@ window.addEventListener('DOMContentLoaded', function() {
     
     document.getElementById('bookStep1').style.display = 'none';
     document.getElementById('bookStep2').style.display = 'block';
-    document.getElementById('bookStepLabel').textContent = 'STEP 2 OF 2';
-    document.getElementById('bookStepTitle').textContent = 'Pick a Date & Time';
-    document.getElementById('bookProgressBar').style.width = '100%';
+    document.getElementById('bookStepTitle').textContent = '2 of 2 · Choose a date and time';
     
     const now = new Date();
+    const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+    const dayInput = document.getElementById('appointmentDay');
+    dayInput.min = today;
+    dayInput.value = '';
+    document.getElementById('dayFeedback').textContent = '';
+    calSelectedDate = calSelectedTime = null;
+    document.getElementById('calTimeSection').style.display = 'none';
+    document.getElementById('bookConfirmBtn').style.display = 'none';
     calYear = now.getFullYear();
     calMonth = now.getMonth();
     
@@ -590,6 +565,39 @@ window.addEventListener('DOMContentLoaded', function() {
     renderCalendar();
   };
   
+  const dayInput = document.getElementById('appointmentDay');
+  dayInput.addEventListener('change', async () => {
+    const dateKey = dayInput.value;
+    const date = new Date(dateKey + 'T12:00:00');
+    const feedback = document.getElementById('dayFeedback');
+    calSelectedDate = calSelectedTime = null;
+    document.getElementById('calTimeSection').style.display = 'none';
+    document.getElementById('bookConfirmBtn').style.display = 'none';
+    if (!dateKey || dateKey < dayInput.min || [0, 6].includes(date.getDay())) {
+      feedback.textContent = 'Choose a weekday today or later.';
+      return;
+    }
+    calYear = date.getFullYear();
+    calMonth = date.getMonth();
+    feedback.textContent = 'Checking available times…';
+    await loadBookedSlotsForMonth();
+    if (dayInput.value !== dateKey) return;
+    feedback.textContent = '';
+    selectDate(dateKey, date.getDate());
+    if (Array.from(document.querySelectorAll('#appointmentTime option')).slice(1).every(option => option.disabled)) {
+      feedback.textContent = 'All times are booked. Please choose another weekday.';
+    }
+  });
+  document.getElementById('appointmentTime').addEventListener('change', event => {
+    if (event.target.value) {
+      const slot = Array.from(document.querySelectorAll('.cal-time-slot')).find(button => button.textContent === event.target.value);
+      selectTime(event.target.value, slot);
+    } else {
+      calSelectedTime = null;
+      document.getElementById('bookConfirmBtn').style.display = 'none';
+    }
+  });
+
   window.resetForm = function() {
     window.bookGoStep1(true);
   };
@@ -600,10 +608,7 @@ window.addEventListener('DOMContentLoaded', function() {
     if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 50);
   });
   
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    const isOpen = document.getElementById('navLinks').classList.toggle('open');
-    document.getElementById('menuBtn').setAttribute('aria-expanded', String(isOpen));
-  });
+
 
   document.getElementById('bService').addEventListener('change', updateServiceFields);
   
@@ -623,6 +628,6 @@ window.addEventListener('DOMContentLoaded', function() {
   console.log('Booking page ready');
 });
 </script>
-<script src="site-ui.js?v=20261202" defer></script>
+<script src="site-ui.js?v=20261205-5" defer></script>
 </body>
 </html>

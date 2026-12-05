@@ -26,40 +26,6 @@ function getSupabaseClient() {
 // BASIC SITE BEHAVIOR — safe helpers
 // ======================================================
 
-const menuBtn = document.querySelector('.menu-btn')
-const navLinks = document.querySelector('.nav-links')
-
-if (menuBtn && navLinks && menuBtn.dataset.cr8Bound !== 'true') {
-  menuBtn.dataset.cr8Bound = 'true'
-  menuBtn.addEventListener('click', () => {
-    const isOpen = navLinks.classList.toggle('open')
-    menuBtn.setAttribute('aria-expanded', String(isOpen))
-  })
-}
-
-window.addEventListener('scroll', () => {
-  const navbar = document.querySelector('.navbar')
-  if (!navbar) return
-  navbar.classList.toggle('scrolled', window.scrollY > 50)
-})
-
-const fadeEls = document.querySelectorAll('.fade-up')
-if ('IntersectionObserver' in window && fadeEls.length) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('visible')
-      })
-    },
-    { threshold: 0.12 }
-  )
-
-  fadeEls.forEach((el) => observer.observe(el))
-} else {
-  fadeEls.forEach((el) => el.classList.add('visible'))
-}
-
-// ======================================================
 // PHOTO ESTIMATE REQUEST ELEMENTS
 // ======================================================
 
@@ -98,6 +64,8 @@ function initDamageEstimatorWizard() {
 
   let currentStep = 1
   let damageFiles = []
+  let requestId = null
+  const uploadedPhotos = new WeakMap()
 
   function setError(message = '') {
     if (!errorBox) return
@@ -113,19 +81,25 @@ function initDamageEstimatorWizard() {
     )
   }
 
-  function renderStep() {
+  function renderStep(focusHeading = false) {
     form.dataset.step = String(currentStep)
 
     document.querySelectorAll('.damage-step').forEach((step) => {
       step.classList.toggle('active', Number(step.dataset.step) === currentStep)
     })
 
-    document.querySelectorAll('.damage-ai-step-pill').forEach((pill) => {
-      pill.classList.toggle('active', Number(pill.dataset.pill) <= currentStep)
+
+    form.querySelectorAll('.estimate-progress li').forEach((item, index) => {
+      if (index + 1 === currentStep) item.setAttribute('aria-current', 'step')
+      else item.removeAttribute('aria-current')
     })
+    if (focusHeading) form.querySelector('.damage-step.active h3')?.focus()
 
     if (prevBtn) prevBtn.style.display = currentStep === 1 ? 'none' : 'inline-flex'
-    if (nextBtn) nextBtn.style.display = currentStep === 4 ? 'none' : 'inline-flex'
+    if (nextBtn) {
+      nextBtn.style.display = currentStep === 4 ? 'none' : 'inline-flex'
+      nextBtn.textContent = ['Add vehicle details', 'Describe the damage', 'Add damage photos'][currentStep - 1] || ''
+    }
     if (analyzeBtn) analyzeBtn.style.display = currentStep === 4 ? 'inline-flex' : 'none'
   }
 
@@ -227,48 +201,26 @@ function initDamageEstimatorWizard() {
     if (results) results.classList.remove('active')
     form.style.display = 'none'
 
-    const savedLead = await saveDamageWizardLead({
-      payload,
-      vehicle,
-      files: damageFiles
-    })
-
-    localStorage.setItem(
-      'cr8_last_photo_estimate_request',
-      JSON.stringify({
-        ...payload,
-        vehicle,
-        supabase_id: savedLead?.id || null,
-        photo_count: damageFiles.length,
-        created_at: new Date().toISOString(),
-        status: 'submitted_for_review'
-      })
-    )
-
-    if (loading) loading.classList.remove('active')
-    renderDamageWizardResults(damageFiles)
+    if (analyzeBtn.disabled) return
+    analyzeBtn.disabled = true
+    try {
+      requestId ||= crypto.randomUUID()
+      await saveDamageWizardLead({ payload, vehicle, files: damageFiles, leadId: requestId })
+      renderDamageWizardResults(damageFiles)
+    } catch (error) {
+      console.error('Estimate submission failed:', error)
+      form.style.display = 'block'
+      setError('We could not save your estimate. Your details and photos are still here. Please try again.')
+    } finally {
+      loading?.classList.remove('active')
+      analyzeBtn.disabled = false
+    }
   }
 
-  async function saveDamageWizardLead({ payload, vehicle, files }) {
+  async function saveDamageWizardLead({ payload, vehicle, files, leadId }) {
     const client = getSupabaseClient()
-
-    if (!client) {
-      console.warn('Supabase client is not available. Lead saved locally only.')
-      alert('Your request could not connect to our system. Please call CR8 Autos at (518) 495-6876.')
-      return null
-    }
-
-    const leadId = crypto.randomUUID()
-    let photoUrls = []
-
-    if (files.length) {
-      try {
-        photoUrls = await uploadEstimatePhotos(leadId, files)
-      } catch (error) {
-        console.error('Estimate photo upload failed:', error)
-        alert(`Photo upload failed, but we will still save your request: ${error.message}`)
-      }
-    }
+    if (!client) throw new Error('Estimate service unavailable')
+    const photoUrls = await uploadEstimatePhotos(leadId, files, uploadedPhotos)
 
     const leadRow = {
       id: leadId,
@@ -303,11 +255,7 @@ function initDamageEstimatorWizard() {
       .from('estimate_leads')
       .insert([leadRow])
 
-    if (error) {
-      console.error('Photo review lead insert failed:', error)
-      alert(`Supabase did not accept the photo review request: ${error.message}`)
-      return null
-    }
+    if (error) throw error
 
     return { id: leadId }
   }
@@ -355,19 +303,20 @@ function initDamageEstimatorWizard() {
   nextBtn?.addEventListener('click', () => {
     if (!validateStep()) return
     currentStep = Math.min(4, currentStep + 1)
-    renderStep()
+    renderStep(true)
   })
 
   prevBtn?.addEventListener('click', () => {
     setError()
     currentStep = Math.max(1, currentStep - 1)
-    renderStep()
+    renderStep(true)
   })
 
   form.addEventListener('submit', submitDamageWizard)
   fileInput?.addEventListener('change', (event) => addFiles(event.target.files))
   startOver?.addEventListener('click', () => {
     currentStep = 1
+    requestId = null
     damageFiles = []
     form.reset()
     form.style.display = 'block'
@@ -375,7 +324,7 @@ function initDamageEstimatorWizard() {
     if (results) results.classList.remove('active')
     setError()
     renderPreviews()
-    renderStep()
+    renderStep(true)
   })
 
   if (dropZone) {
@@ -499,7 +448,7 @@ function safeFileName(fileName) {
     .slice(0, 90)
 }
 
-async function uploadEstimatePhotos(leadId, files) {
+async function uploadEstimatePhotos(leadId, files, cache = new WeakMap()) {
   const client = getSupabaseClient()
 
   if (!client) throw new Error('Supabase client is not available.')
@@ -509,6 +458,10 @@ async function uploadEstimatePhotos(leadId, files) {
 
   for (let index = 0; index < files.length; index += 1) {
     const file = files[index]
+    if (cache.has(file)) {
+      uploadedUrls.push(cache.get(file))
+      continue
+    }
     const path = `${leadId}/${Date.now()}-${index + 1}-${safeFileName(file.name)}`
 
     const { error: uploadError } = await client.storage
@@ -525,7 +478,9 @@ async function uploadEstimatePhotos(leadId, files) {
       .from(ESTIMATE_PHOTO_BUCKET)
       .getPublicUrl(path)
 
-    if (data?.publicUrl) uploadedUrls.push(data.publicUrl)
+    if (!data?.publicUrl) throw new Error('Photo upload URL unavailable')
+    cache.set(file, data.publicUrl)
+    uploadedUrls.push(data.publicUrl)
   }
 
   return uploadedUrls

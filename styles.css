@@ -9,14 +9,14 @@
   --dark: #111111;
   --card: #161616;
   --border: #222222;
-  --red: #cc1f1f;
+  --red: #bf1e2e;
   --red-light: #e83333;
   --red-dark: #9a1515;
   --white: #f5f5f5;
   --gray: #888888;
   --light-gray: #cccccc;
 }
-body.site-page-index *{margin:0;padding:0;box-sizing:border-box;}
+:where(body.site-page-index) *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body.site-page-index{font-family:'Crimson Pro',serif;background:var(--black);color:var(--white);overflow-x:hidden;}
 
@@ -711,7 +711,7 @@ body.site-page-index .nav-cta{
   box-shadow:0 9px 22px rgba(204,31,31,.22) !important;
 }
 body.site-page-index .nav-cta:hover{
-  background:linear-gradient(180deg,#e83333,#cc1f1f) !important;
+  background:linear-gradient(180deg,#e83333,#bf1e2e) !important;
   color:#ffffff !important;
   border-color:#ff4a4a !important;
   transform:translateY(-1px) !important;
@@ -1219,13 +1219,13 @@ body.site-page-index .home-hero{
   border-right:1px solid #deded9;
   border-left:1px solid #deded9;
 }
-body.site-page-index .home-hero-media{position:relative;min-width:0;overflow:hidden;background:#e8e9e6;border-right:8px solid #cc1f1f;}
+body.site-page-index .home-hero-media{position:relative;min-width:0;overflow:hidden;background:#e8e9e6;border-right:8px solid #bf1e2e;}
 body.site-page-index .home-hero-media::after{display:none;}
 body.site-page-index .home-hero-media img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;filter:saturate(.92) contrast(1.03);}
 body.site-page-index .home-hero-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(38px,4.4vw,62px);color:#171717;position:relative;background:#ffffff;}
-body.site-page-index .home-hero-copy::before{content:'';width:72px;height:6px;background:#cc1f1f;margin-bottom:20px;transform:skewX(-24deg);transform-origin:left;}
+body.site-page-index .home-hero-copy::before{content:'';width:72px;height:6px;background:#bf1e2e;margin-bottom:20px;transform:skewX(-24deg);transform-origin:left;}
 body.site-page-index .home-hero-kicker{margin:0 0 12px;font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:2.6px;text-transform:uppercase;color:#ff5a5f;}
-body.site-page-index .home-hero-copy h1{margin:0;max-width:720px;font-family:'Oswald',sans-serif;font-size:clamp(2.65rem,3.65vw,4.15rem);font-weight:700;letter-spacing:-.5px;line-height:.96;text-transform:uppercase;color:#171717;}
+body.site-page-index .home-hero-copy h1{margin:0;max-width:720px;font-family:'Oswald',sans-serif;font-size:clamp(2.65rem,3.65vw,4.15rem);font-weight:700;letter-spacing:.025em;line-height:.96;text-transform:uppercase;color:#171717;}
 body.site-page-index .home-hero-copy h1 span{color:#ef3339;}
 body.site-page-index .home-hero-lead{max-width:620px;margin:18px 0 20px;color:#5f6368;font-size:clamp(.98rem,1.05vw,1.08rem);line-height:1.55;font-style:italic;}
 body.site-page-index .home-hero-buttons{display:flex;gap:12px;flex-wrap:wrap;}
@@ -1234,7 +1234,7 @@ body.site-page-index .btn-dark:hover{background:#303230;color:#ffffff;transform:
 body.site-page-index .home-hero-note{margin:14px 0 0;color:#5f6368;font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.35px;}
 body.site-page-index .home-hero-note i{margin-right:8px;color:#ef3339;}
 
-body.site-page-index .hero-action-bar{grid-column:1/-1;background:#ffffff !important;border-top:6px solid #cc1f1f !important;box-shadow:0 -8px 30px rgba(0,0,0,.12) !important;}
+body.site-page-index .hero-action-bar{grid-column:1/-1;background:#ffffff !important;border-top:6px solid #bf1e2e !important;box-shadow:0 -8px 30px rgba(0,0,0,.12) !important;}
 body.site-page-index .hero-quick-stats{border-bottom:1px solid #deded9 !important;}
 body.site-page-index .hero-quick-stat{border-right:1px solid #deded9 !important;}
 body.site-page-index .hero-quick-label{color:#5f6368 !important;}
@@ -1247,15 +1247,15 @@ body.site-page-index .hero-contact-cluster{width:min(100%,820px) !important;marg
 body.site-page-index .shop-intro{padding:clamp(70px,9vw,120px) 3rem;background:#ffffff;border-bottom:1px solid #d9d9d5;}
 body.site-page-index .shop-intro-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(300px,.8fr) minmax(420px,1.2fr);gap:clamp(46px,8vw,112px);align-items:center;}
 body.site-page-index .shop-intro-photo{margin:0;position:relative;min-height:570px;background:#e8e8e4;overflow:hidden;box-shadow:18px 18px 0 #171717;}
-body.site-page-index .shop-intro-photo::before{content:'';position:absolute;z-index:1;left:0;top:0;width:76px;height:8px;background:#cc1f1f;}
+body.site-page-index .shop-intro-photo::before{content:'';position:absolute;z-index:1;left:0;top:0;width:76px;height:8px;background:#bf1e2e;}
 body.site-page-index .shop-intro-photo img{display:block;width:100%;height:570px;object-fit:cover;}
 body.site-page-index .shop-intro-photo figcaption{position:absolute;z-index:2;left:0;bottom:0;background:#171717;color:#ffffff;padding:14px 20px;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:1.3px;text-transform:uppercase;}
 body.site-page-index .shop-intro-copy .section-tag{margin:0 0 22px;}
 body.site-page-index .shop-intro-copy h2{margin:0 0 28px;font-family:'Oswald',sans-serif;font-size:clamp(3rem,5vw,5.2rem);line-height:.96;text-transform:uppercase;}
-body.site-page-index .shop-intro-copy h2 span{color:#cc1f1f;}
+body.site-page-index .shop-intro-copy h2 span{color:#bf1e2e;}
 body.site-page-index .shop-intro-copy>p:not(.section-tag){max-width:650px;color:#5f6368;font-size:1.16rem;line-height:1.8;font-style:italic;}
 body.site-page-index .shop-intro-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:34px;}
-body.site-page-index .text-link{color:#171717;font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #cc1f1f;padding-bottom:5px;}
+body.site-page-index .text-link{color:#171717;font-family:'Oswald',sans-serif;font-size:.86rem;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;text-decoration:none;border-bottom:2px solid #bf1e2e;padding-bottom:5px;}
 
 body.site-page-index .section,body.site-page-index .damage-ai-section,body.site-page-index .estimate-section,body.site-page-index .story-section,body.site-page-index .jobs-section{background:#f4f4f2 !important;}
 body.site-page-index .services,body.site-page-index .shop-intro+.damage-ai-section{border-top:0;}
@@ -1264,17 +1264,17 @@ body.site-page-index .section-sub,body.site-page-index .service-desc,body.site-p
 body.site-page-index .services-category-header,body.site-page-index .service-card,body.site-page-index .damage-ai-card,body.site-page-index .damage-ai-main,body.site-page-index .damage-ai-side,body.site-page-index .blog-link-card,body.site-page-index .estimate-card,body.site-page-index .process-step,body.site-page-index .testimonial-card{
   background:#ffffff !important;border-color:#d9d9d5 !important;color:#171717 !important;box-shadow:0 12px 34px rgba(0,0,0,.045);
 }
-body.site-page-index .services-category-header{border-left-color:#cc1f1f !important;}
+body.site-page-index .services-category-header{border-left-color:#bf1e2e !important;}
 body.site-page-index .form-input,body.site-page-index .form-select,body.site-page-index .form-textarea,body.site-page-index .damage-upload-zone{
   background:#fafaf8 !important;border-color:#cfcfca !important;color:#171717 !important;
 }
-body.site-page-index .damage-upload-zone:hover{border-color:#cc1f1f !important;background:#fff7f7 !important;}
+body.site-page-index .damage-upload-zone:hover{border-color:#bf1e2e !important;background:#fff7f7 !important;}
 body.site-page-index .damage-ai-progress{background:#eeeeea !important;}
 body.site-page-index .damage-ai-step-pill{color:#5f6368 !important;}
-body.site-page-index .damage-ai-step-pill.active{background:#cc1f1f !important;color:#ffffff !important;}
+body.site-page-index .damage-ai-step-pill.active{background:#bf1e2e !important;color:#ffffff !important;}
 body.site-page-index .damage-result-box{background:#f7f7f4 !important;border-color:#d9d9d5 !important;}
 body.site-page-index .btn-outline{color:#171717;border-color:#aaa !important;}
-body.site-page-index .btn-outline:hover{color:#cc1f1f !important;border-color:#cc1f1f !important;}
+body.site-page-index .btn-outline:hover{color:#bf1e2e !important;border-color:#bf1e2e !important;}
 body.site-page-index .footer{background:#111111 !important;color:#ffffff;}
 
 @media(max-width:900px){
@@ -1282,12 +1282,12 @@ body.site-page-index .footer{background:#111111 !important;color:#ffffff;}
   body.site-page-index .nav-logo{width:154px !important;height:76px !important;}
   body.site-page-index .nav-logo::after{display:none;}
   body.site-page-index .nav-logo img{width:150px !important;height:150px !important;max-width:none !important;max-height:none !important;}
-  body.site-page-index .nav-links.open{top:76px !important;background:#ffffff !important;border-top:1px solid #deded9 !important;border-bottom:4px solid #cc1f1f !important;box-shadow:0 22px 44px rgba(0,0,0,.18) !important;}
+  body.site-page-index .nav-links.open{top:76px !important;background:#ffffff !important;border-top:1px solid #deded9 !important;border-bottom:4px solid #bf1e2e !important;box-shadow:0 22px 44px rgba(0,0,0,.18) !important;}
   body.site-page-index .nav-links.open a,body.site-page-index .nav-links.open .nav-cta{color:#171717 !important;border-bottom:1px solid #e4e4e0 !important;}
   body.site-page-index .nav-links.open .nav-cta{color:#ffffff !important;}
   body.site-page-index .home-hero{padding-top:76px !important;width:100% !important;grid-template-columns:1fr !important;grid-template-rows:min(133vw,510px) auto auto !important;border-right:0;border-left:0;}
   body.site-page-index .home-hero-media{grid-row:1;}
-  body.site-page-index .home-hero-media{border-right:0;border-bottom:7px solid #cc1f1f;}
+  body.site-page-index .home-hero-media{border-right:0;border-bottom:7px solid #bf1e2e;}
   body.site-page-index .home-hero-copy{grid-row:2;padding:34px 24px 38px;}
   body.site-page-index .home-hero-copy h1{font-size:clamp(2.5rem,10vw,3.8rem);}
   body.site-page-index .hero-action-bar{grid-row:3;}
@@ -1346,14 +1346,14 @@ body.site-page-index .index-utility-17{width:100%;justify-content:center;}
   --dark: #111111;
   --card: #161616;
   --border: #222222;
-  --red: #cc1f1f;
+  --red: #bf1e2e;
   --red-light: #e83333;
   --red-dark: #9a1515;
   --white: #f5f5f5;
   --gray: #888888;
   --light-gray: #cccccc;
 }
-body.site-page-booking *{margin:0;padding:0;box-sizing:border-box;}
+:where(body.site-page-booking) *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body.site-page-booking{font-family:'Crimson Pro',serif;background:var(--black);color:var(--white);overflow-x:hidden;}
 
@@ -1809,7 +1809,7 @@ body.site-page-booking .nav-cta{
   box-shadow:0 9px 22px rgba(204,31,31,.22) !important;
 }
 body.site-page-booking .nav-cta:hover{
-  background:linear-gradient(180deg,#e83333,#cc1f1f) !important;
+  background:linear-gradient(180deg,#e83333,#bf1e2e) !important;
   color:#ffffff !important;
   border-color:#ff4a4a !important;
   transform:translateY(-1px) !important;
@@ -2045,14 +2045,14 @@ body.site-page-booking .booking-utility-14{color:var(--red);text-decoration:none
   --dark: #111111;
   --card: #161616;
   --border: #222222;
-  --red: #cc1f1f;
+  --red: #bf1e2e;
   --red-light: #e83333;
   --red-dark: #9a1515;
   --white: #f5f5f5;
   --gray: #888888;
   --light-gray: #cccccc;
 }
-body.site-page-whyus *{margin:0;padding:0;box-sizing:border-box;}
+:where(body.site-page-whyus) *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body.site-page-whyus{font-family:'Crimson Pro',serif;background:var(--black);color:var(--white);overflow-x:hidden;}
 
@@ -2632,7 +2632,7 @@ body.site-page-whyus .nav-cta{
   box-shadow:0 9px 22px rgba(204,31,31,.22) !important;
 }
 body.site-page-whyus .nav-cta:hover{
-  background:linear-gradient(180deg,#e83333,#cc1f1f) !important;
+  background:linear-gradient(180deg,#e83333,#bf1e2e) !important;
   color:#ffffff !important;
   border-color:#ff4a4a !important;
   transform:translateY(-1px) !important;
@@ -2882,14 +2882,14 @@ body.site-page-whyus .whyus-utility-28{padding:0.6rem 1.5rem;display:none;}
   --dark: #111111;
   --card: #161616;
   --border: #222222;
-  --red: #cc1f1f;
+  --red: #bf1e2e;
   --red-light: #e83333;
   --red-dark: #9a1515;
   --white: #f5f5f5;
   --gray: #888888;
   --light-gray: #cccccc;
 }
-body.site-page-careers *{margin:0;padding:0;box-sizing:border-box;}
+:where(body.site-page-careers) *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body.site-page-careers{font-family:'Crimson Pro',serif;background:var(--black);color:var(--white);overflow-x:hidden;}
 
@@ -3469,7 +3469,7 @@ body.site-page-careers .nav-cta{
   box-shadow:0 9px 22px rgba(204,31,31,.22) !important;
 }
 body.site-page-careers .nav-cta:hover{
-  background:linear-gradient(180deg,#e83333,#cc1f1f) !important;
+  background:linear-gradient(180deg,#e83333,#bf1e2e) !important;
   color:#ffffff !important;
   border-color:#ff4a4a !important;
   transform:translateY(-1px) !important;
@@ -3720,14 +3720,14 @@ body.site-page-careers .careers-utility-29{padding:0.6rem 1.5rem;display:none;}
   --dark:#111111;
   --card:#161616;
   --border:#222222;
-  --red:#cc1f1f;
+  --red:#bf1e2e;
   --red-light:#e83333;
   --red-dark:#9a1515;
   --white:#f5f5f5;
   --gray:#888888;
   --light-gray:#cccccc;
 }
-body.site-page-auto-body-work-watervliet-ny *{margin:0;padding:0;box-sizing:border-box;}
+:where(body.site-page-auto-body-work-watervliet-ny) *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body.site-page-auto-body-work-watervliet-ny{font-family:'Crimson Pro',serif;background:var(--black);color:var(--white);overflow-x:hidden;}
 body.site-page-auto-body-work-watervliet-ny a{color:inherit;}
@@ -3814,7 +3814,7 @@ body.site-page-auto-body-work-watervliet-ny .auto-body-work-watervliet-ny-utilit
 /* ==========================================================================
    Minor bumper damage article — scoped to body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored
    ========================================================================== */
-:root{--black:#0a0a0a;--dark:#111111;--card:#161616;--border:#222222;--red:#cc1f1f;--red-light:#e83333;--white:#f5f5f5;--gray:#888888;--light-gray:#cccccc}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored{font-family:'Crimson Pro',serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.8}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored a{color:inherit}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(204,31,31,.2)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .logo-text{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;color:var(--white)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .logo-text span{color:var(--red)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links a{color:var(--light-gray);text-decoration:none;font-family:'Oswald',sans-serif;font-size:.82rem;letter-spacing:2px;text-transform:uppercase}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links a:hover{color:var(--white)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-cta{background:var(--red)!important;color:white!important;padding:.55rem 1.3rem;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:2px;font-size:.78rem;text-transform:uppercase;text-decoration:none;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero{padding:150px 3rem 70px;background:var(--dark);position:relative;overflow:hidden}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(204,31,31,.10) 0%,transparent 48%),linear-gradient(225deg,rgba(204,31,31,.04) 0%,transparent 60%)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero-inner{max-width:1050px;margin:0 auto;text-align:center;position:relative;z-index:1}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:1.4rem;color:var(--red);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:3px;text-transform:uppercase}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-tag:before,body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-tag:after{content:'';width:38px;height:1px;background:var(--red)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored h1{font-family:'Oswald',sans-serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:700;line-height:.95;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.4rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .hero-sub{font-size:1.16rem;color:var(--gray);line-height:1.8;max-width:760px;margin:0 auto;font-style:italic}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-wrap{padding:70px 3rem 100px}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-inner{max-width:980px;margin:0 auto}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .hero-img{width:100%;display:block;border:1px solid var(--border);margin-bottom:45px}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .image-caption{font-size:.9rem;color:var(--gray);font-style:italic;margin-top:-32px;margin-bottom:45px}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--red);padding:clamp(2rem,4vw,4rem)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content p{font-size:1.12rem;color:var(--light-gray);margin-bottom:1.3rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content h2{font-family:'Oswald',sans-serif;color:var(--red);font-size:2rem;letter-spacing:1px;text-transform:uppercase;margin:2.4rem 0 1rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content h2:first-child{margin-top:0}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .cta-box{margin-top:45px;background:var(--black);border:1px solid rgba(204,31,31,.25);padding:2.2rem;text-align:center}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .cta-box h3{font-family:'Oswald',sans-serif;font-size:2rem;text-transform:uppercase;margin-bottom:.7rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .cta-box p{color:var(--gray);max-width:650px;margin:0 auto 1.5rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .btn{display:inline-flex;align-items:center;gap:8px;padding:.9rem 2rem;font-family:'Oswald',sans-serif;font-weight:500;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;border:none;text-decoration:none;transition:all .3s}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .btn-red{background:var(--red);color:white;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .btn-red:hover{background:var(--red-light);transform:translateY(-3px)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .footer{padding:40px 3rem;background:var(--dark);border-top:1px solid rgba(204,31,31,.2);text-align:center;color:var(--gray)}@media(max-width:850px){body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .navbar{padding:1rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links{display:none}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero,body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-wrap{padding-left:1.2rem;padding-right:1.2rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content{padding:1.5rem}}
+:root{--black:#0a0a0a;--dark:#111111;--card:#161616;--border:#222222;--red:#bf1e2e;--red-light:#e83333;--white:#f5f5f5;--gray:#888888;--light-gray:#cccccc}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored{font-family:'Crimson Pro',serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.8}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored a{color:inherit}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,10,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(204,31,31,.2)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .logo-text{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;color:var(--white)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .logo-text span{color:var(--red)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links{display:flex;gap:2rem;list-style:none;align-items:center}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links a{color:var(--light-gray);text-decoration:none;font-family:'Oswald',sans-serif;font-size:.82rem;letter-spacing:2px;text-transform:uppercase}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links a:hover{color:var(--white)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-cta{background:var(--red)!important;color:white!important;padding:.55rem 1.3rem;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:2px;font-size:.78rem;text-transform:uppercase;text-decoration:none;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero{padding:150px 3rem 70px;background:var(--dark);position:relative;overflow:hidden}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(204,31,31,.10) 0%,transparent 48%),linear-gradient(225deg,rgba(204,31,31,.04) 0%,transparent 60%)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero-inner{max-width:1050px;margin:0 auto;text-align:center;position:relative;z-index:1}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:1.4rem;color:var(--red);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:3px;text-transform:uppercase}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-tag:before,body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-tag:after{content:'';width:38px;height:1px;background:var(--red)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored h1{font-family:'Oswald',sans-serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:700;line-height:.95;text-transform:uppercase;letter-spacing:1px;margin-bottom:1.4rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .hero-sub{font-size:1.16rem;color:var(--gray);line-height:1.8;max-width:760px;margin:0 auto;font-style:italic}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-wrap{padding:70px 3rem 100px}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-inner{max-width:980px;margin:0 auto}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .hero-img{width:100%;display:block;border:1px solid var(--border);margin-bottom:45px}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .image-caption{font-size:.9rem;color:var(--gray);font-style:italic;margin-top:-32px;margin-bottom:45px}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--red);padding:clamp(2rem,4vw,4rem)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content p{font-size:1.12rem;color:var(--light-gray);margin-bottom:1.3rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content h2{font-family:'Oswald',sans-serif;color:var(--red);font-size:2rem;letter-spacing:1px;text-transform:uppercase;margin:2.4rem 0 1rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content h2:first-child{margin-top:0}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .cta-box{margin-top:45px;background:var(--black);border:1px solid rgba(204,31,31,.25);padding:2.2rem;text-align:center}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .cta-box h3{font-family:'Oswald',sans-serif;font-size:2rem;text-transform:uppercase;margin-bottom:.7rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .cta-box p{color:var(--gray);max-width:650px;margin:0 auto 1.5rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .btn{display:inline-flex;align-items:center;gap:8px;padding:.9rem 2rem;font-family:'Oswald',sans-serif;font-weight:500;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;border:none;text-decoration:none;transition:all .3s}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .btn-red{background:var(--red);color:white;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .btn-red:hover{background:var(--red-light);transform:translateY(-3px)}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .footer{padding:40px 3rem;background:var(--dark);border-top:1px solid rgba(204,31,31,.2);text-align:center;color:var(--gray)}@media(max-width:850px){body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .navbar{padding:1rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .nav-links{display:none}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .blog-hero,body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-wrap{padding-left:1.2rem;padding-right:1.2rem}body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-content{padding:1.5rem}}
 /* Blog article styles. */
 /* ===== CR8 MATCHING NAV OVERRIDES ===== */
 body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .navbar{position:fixed!important;top:0!important;left:0!important;width:100%!important;z-index:1000!important;padding:1rem 3rem!important;display:flex!important;align-items:center!important;justify-content:space-between!important;background:rgba(10,10,10,.95)!important;backdrop-filter:blur(20px)!important;border-bottom:1px solid rgba(204,31,31,.2)!important;transition:all .3s!important}
@@ -3848,12 +3848,12 @@ body.site-page-legal .legal-card {
   padding: clamp(30px, 6vw, 72px);
   background: #ffffff;
   border: 1px solid #d9d6d1;
-  border-top: 6px solid #c91f27;
+  border-top: 6px solid #bf1e2e;
   box-shadow: 0 20px 60px rgba(28, 32, 28, .09);
 }
 body.site-page-legal .legal-eyebrow {
   margin: 0 0 12px;
-  color: #c91f27;
+  color: #bf1e2e;
   font-family: 'DM Mono', monospace;
   font-size: .72rem;
   letter-spacing: 2.5px;
@@ -3872,14 +3872,14 @@ body.site-page-legal .legal-contact {
   margin-top: 40px;
   padding: 24px;
   background: #f7f5f2;
-  border-left: 4px solid #c91f27;
+  border-left: 4px solid #bf1e2e;
 }
 body.site-page-legal .legal-footer {
   padding: 34px 24px;
   text-align: center;
   background: #1f231f;
   color: #ffffff;
-  border-top: 5px solid #c91f27;
+  border-top: 5px solid #bf1e2e;
 }
 body.site-page-legal .legal-footer p { margin: 6px 0; color: #ffffff; }
 body.site-page-legal .legal-footer a { color: #ffffff; }
@@ -3898,7 +3898,7 @@ body.site-page-legal .legal-footer a { color: #ffffff; }
   --dark: #ffffff;
   --card: #ffffff;
   --border: #d8dbd5;
-  --red: #c91f27;
+  --red: #bf1e2e;
   --red-light: #e12a33;
   --red-dark: #98171c;
   --white: #1a1c1a;
@@ -3935,7 +3935,7 @@ body.site-page .navbar.scrolled {
   gap: 24px !important;
   background: #ffffff !important;
   border: 0 !important;
-  border-bottom: 3px solid #c91f27 !important;
+  border-bottom: 3px solid #bf1e2e !important;
   box-shadow: 0 8px 24px rgba(22, 26, 22, .1) !important;
   backdrop-filter: none !important;
 }
@@ -4013,7 +4013,7 @@ body.site-page .nav-links a::after {
   left: 0 !important;
   width: auto !important;
   height: 3px !important;
-  background: #c91f27 !important;
+  background: #bf1e2e !important;
   transform: scaleX(0) !important;
   transition: transform .2s ease !important;
 }
@@ -4024,7 +4024,7 @@ body.site-page .nav-links a.current::after { transform: scaleX(1) !important; }
 body.site-page .nav-links .nav-cta {
   min-width: 118px !important;
   padding: 0 18px !important;
-  background: #c91f27 !important;
+  background: #bf1e2e !important;
   color: #ffffff !important;
   transform: skewX(-8deg) !important;
 }
@@ -4056,9 +4056,9 @@ body.site-page .btn {
   box-shadow: none !important;
 }
 body.site-page .btn-red {
-  background: #c91f27 !important;
+  background: #bf1e2e !important;
   color: #ffffff !important;
-  border: 1px solid #c91f27 !important;
+  border: 1px solid #bf1e2e !important;
 }
 body.site-page .btn-red:hover { background: #a8171e !important; transform: translateY(-2px); }
 body.site-page .btn-outline,
@@ -4070,7 +4070,7 @@ body.site-page .btn-dark {
 body.site-page .btn-outline:hover,
 body.site-page .btn-dark:hover {
   color: #a8171e !important;
-  border-color: #c91f27 !important;
+  border-color: #bf1e2e !important;
 }
 body.site-page input,
 body.site-page select,
@@ -4087,7 +4087,7 @@ body.site-page input:focus,
 body.site-page select:focus,
 body.site-page textarea:focus {
   outline: 3px solid rgba(201, 31, 39, .12) !important;
-  border-color: #c91f27 !important;
+  border-color: #bf1e2e !important;
 }
 body.site-page option { background: #ffffff !important; color: #1a1c1a !important; }
 body.site-page .form-label { color: #424642 !important; }
@@ -4114,15 +4114,15 @@ body.site-page-index .home-hero {
 }
 body.site-page-index .home-hero-copy { background: #ffffff !important; color: #1a1c1a !important; }
 body.site-page-index .home-hero-copy h1 { color: #1a1c1a !important; font-size: clamp(2.7rem, 3.5vw, 4rem) !important; }
-body.site-page-index .home-hero-copy h1 span { color: #c91f27 !important; }
-body.site-page-index .home-hero-media { background: #e8eae6 !important; border-right-color: #c91f27 !important; }
+body.site-page-index .home-hero-copy h1 span { color: #bf1e2e !important; }
+body.site-page-index .home-hero-media { background: #e8eae6 !important; border-right-color: #bf1e2e !important; }
 body.site-page-index .home-hero-media img { object-fit: contain !important; object-position: center !important; }
 body.site-page-index .home-hero-buttons a:first-child {
   min-width: 260px !important;
   min-height: 56px !important;
-  background: #c91f27 !important;
+  background: #bf1e2e !important;
   color: #ffffff !important;
-  border: 2px solid #c91f27 !important;
+  border: 2px solid #bf1e2e !important;
   font-size: .88rem !important;
   font-weight: 700 !important;
 }
@@ -4132,9 +4132,9 @@ body.site-page-index .home-hero-buttons a:last-child {
   color: #272a27 !important;
   border: 1px solid #aeb3ac !important;
 }
-body.site-page-index .hero-action-bar { background: #ffffff !important; border-top: 5px solid #c91f27 !important; }
+body.site-page-index .hero-action-bar { background: #ffffff !important; border-top: 5px solid #bf1e2e !important; }
 body.site-page-index .hero-quick-stat { background: #ffffff !important; border-color: #d8dbd5 !important; }
-body.site-page-index .hero-quick-num { color: #c91f27 !important; }
+body.site-page-index .hero-quick-num { color: #bf1e2e !important; }
 body.site-page-index .hero-address-link,
 body.site-page-index .hero-phone-link { background: #f5f6f3 !important; color: #242724 !important; border-color: #d2d6d0 !important; }
 body.site-page-index .damage-ai-section {
@@ -4165,7 +4165,7 @@ body.site-page-index .damage-ai-header h2::before {
   content: 'Start here';
   display: block;
   margin-bottom: 10px;
-  color: #c91f27;
+  color: #bf1e2e;
   font-family: 'DM Mono', monospace;
   font-size: .7rem;
   letter-spacing: 3px;
@@ -4183,10 +4183,10 @@ body.site-page-index .damage-ai-card { box-shadow: 0 18px 46px rgba(25, 29, 25, 
 body.site-page-index .damage-upload-zone {
   min-height: 220px !important;
   background: #fff7f7 !important;
-  border: 2px dashed #c91f27 !important;
+  border: 2px dashed #bf1e2e !important;
 }
 body.site-page-index .damage-upload-zone i,
-body.site-page-index .damage-upload-title { color: #c91f27 !important; }
+body.site-page-index .damage-upload-title { color: #bf1e2e !important; }
 body.site-page-index .shop-intro,
 body.site-page-index .services,
 body.site-page-index .section { background: #ffffff !important; }
@@ -4226,7 +4226,7 @@ body.site-page-booking .cal-nav-btn {
   border-color: #cfd3cc !important;
 }
 body.site-page-booking .cal-day-selected,
-body.site-page-booking .cal-time-selected { background: #c91f27 !important; color: #ffffff !important; border-color: #c91f27 !important; }
+body.site-page-booking .cal-time-selected { background: #bf1e2e !important; color: #ffffff !important; border-color: #bf1e2e !important; }
 body.site-page-booking .policy-note { background: #fff5f5 !important; color: #5f645f !important; }
 
 /* Why Us and Careers */
@@ -4253,7 +4253,7 @@ body.site-page-whyus .form-card {
   box-shadow: 0 12px 30px rgba(24, 28, 24, .055) !important;
 }
 body.site-page-careers .job-card:hover,
-body.site-page-whyus .value-card:hover { background: #fff8f8 !important; border-color: #c91f27 !important; }
+body.site-page-whyus .value-card:hover { background: #fff8f8 !important; border-color: #bf1e2e !important; }
 body.site-page-whyus .story-badge { background: rgba(255,255,255,.95) !important; color: #1a1c1a !important; }
 body.site-page-whyus .badge-gray,
 body.site-page-careers .badge-gray,
@@ -4293,7 +4293,7 @@ body.site-page-3-reasons-why-minor-bumper-damage-should-not-be-ignored .article-
 body.site-page .footer {
   background: #1f221f !important;
   color: #ffffff !important;
-  border-top: 6px solid #c91f27 !important;
+  border-top: 6px solid #bf1e2e !important;
 }
 body.site-page .footer p,
 body.site-page .footer a,
@@ -4325,7 +4325,7 @@ body.site-page .footer strong { color: #ffffff !important; }
     gap: 4px !important;
     overflow-y: auto !important;
     background: #ffffff !important;
-    border-bottom: 4px solid #c91f27 !important;
+    border-bottom: 4px solid #bf1e2e !important;
     box-shadow: 0 18px 34px rgba(0,0,0,.16) !important;
   }
   body.site-page .nav-links.open li { width: 100% !important; }
@@ -4341,7 +4341,7 @@ body.site-page .footer strong { color: #ffffff !important; }
     border-bottom: 1px solid #e0e2de !important;
     transform: none !important;
   }
-  body.site-page .nav-links.open .nav-cta { background: #c91f27 !important; color: #ffffff !important; }
+  body.site-page .nav-links.open .nav-cta { background: #bf1e2e !important; color: #ffffff !important; }
   body.site-page-index .home-hero {
     padding-top: 76px !important;
     grid-template-columns: 1fr !important;
@@ -4467,7 +4467,7 @@ body.site-page .footer-bottom {
 }
 body.site-page .footer {
   color: #f7f5f1 !important;
-  border-top: 5px solid #c91f27 !important;
+  border-top: 5px solid #bf1e2e !important;
 }
 body.site-page .footer *,
 body.site-page .footer address,
@@ -4569,7 +4569,7 @@ body.site-page-booking .booking-sidebar {
   overflow: hidden !important;
   background: #ffffff !important;
   border: 1px solid #d9d6d1 !important;
-  border-top: 5px solid #c91f27 !important;
+  border-top: 5px solid #bf1e2e !important;
   border-radius: 16px !important;
   box-shadow: 0 18px 48px rgba(28, 32, 28, .09) !important;
 }
@@ -4609,7 +4609,7 @@ body.site-page-booking .booking-form-card {
   overflow: hidden !important;
   background: #ffffff !important;
   border: 1px solid #d9d6d1 !important;
-  border-top: 5px solid #c91f27 !important;
+  border-top: 5px solid #bf1e2e !important;
   border-radius: 16px !important;
   box-shadow: 0 18px 48px rgba(28, 32, 28, .09) !important;
 }
@@ -4640,7 +4640,7 @@ body.site-page-booking .contact-icon {
   width: 40px !important;
   height: 40px !important;
   color: #ffffff !important;
-  background: #c91f27 !important;
+  background: #bf1e2e !important;
   border: 0 !important;
   border-radius: 50% !important;
 }
@@ -4674,7 +4674,7 @@ body.site-page-booking .policy-note {
   color: #505550 !important;
   background: #fff5f5 !important;
   border: 1px solid #f0d4d5 !important;
-  border-left: 4px solid #c91f27 !important;
+  border-left: 4px solid #bf1e2e !important;
   border-radius: 0 10px 10px 0 !important;
   line-height: 1.6 !important;
 }
@@ -4706,7 +4706,7 @@ body.site-page-booking .sidebar-block:last-child p {
 body.site-page .navbar,
 body.site-page .navbar.scrolled {
   background: #050505 !important;
-  border-bottom: 3px solid #c91f27 !important;
+  border-bottom: 3px solid #bf1e2e !important;
   box-shadow: 0 10px 28px rgba(0, 0, 0, .24) !important;
 }
 body.site-page .nav-logo,
@@ -4725,7 +4725,7 @@ body.site-page .nav-links a.current {
 body.site-page .nav-links .nav-cta,
 body.site-page .nav-links .nav-cta:hover {
   color: #ffffff !important;
-  background: #c91f27 !important;
+  background: #bf1e2e !important;
   border-color: #e74349 !important;
 }
 body.site-page .menu-btn {
@@ -4739,7 +4739,7 @@ body.site-page .footer-top,
 body.site-page .footer-bottom {
   background: #050505 !important;
 }
-body.site-page .footer { border-top-color: #c91f27 !important; }
+body.site-page .footer { border-top-color: #bf1e2e !important; }
 
 /* Footer bottom-row spacing */
 body.site-page .footer {
@@ -4813,7 +4813,7 @@ body.site-page-index .damage-insurance-callout {
   align-items: center !important;
   background: #151715 !important;
   color: #ffffff !important;
-  border-left: 6px solid #c91f27 !important;
+  border-left: 6px solid #bf1e2e !important;
   box-shadow: 0 14px 36px rgba(24, 28, 24, .12) !important;
 }
 body.site-page-index .damage-insurance-eyebrow {
@@ -4846,14 +4846,14 @@ body.site-page-index .damage-insurance-callout .btn {
 @media (max-width: 900px) {
   body.site-page .nav-links.open {
     background: #080808 !important;
-    border-bottom-color: #c91f27 !important;
+    border-bottom-color: #bf1e2e !important;
   }
   body.site-page .nav-links.open a {
     color: #ffffff !important;
     background: #111111 !important;
     border-bottom-color: #343434 !important;
   }
-  body.site-page .nav-links.open .nav-cta { background: #c91f27 !important; }
+  body.site-page .nav-links.open .nav-cta { background: #bf1e2e !important; }
   body.site-page-index .damage-insurance-callout {
     grid-template-columns: 1fr !important;
     gap: 16px !important;
@@ -5165,7 +5165,7 @@ body.site-page-index #damageEstimatorForm { scroll-margin-top: 88px; }
     min-height: 0 !important;
     height: auto !important;
     border-top: 1px solid #dedad5 !important;
-    border-bottom: 5px solid #c91f27 !important;
+    border-bottom: 5px solid #bf1e2e !important;
   }
   body.site-page-index .home-hero-media img { object-fit: cover !important; }
   body.site-page-index .hero-action-bar { grid-row: 3 !important; }
@@ -5428,7 +5428,7 @@ body.site-page .cookie-notice {
   background: #ffffff;
   color: #202320;
   border: 1px solid #d9dcd6;
-  border-top: 4px solid #c91f27;
+  border-top: 4px solid #bf1e2e;
   border-radius: 14px;
   box-shadow: 0 12px 40px rgba(0, 0, 0, .2), 0 2px 8px rgba(0, 0, 0, .08);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -5440,7 +5440,7 @@ body.site-page .cookie-notice h2 {
   padding: 0;
   color: #1a1c1a;
   font: 700 19px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  letter-spacing: -.2px;
+  letter-spacing: .018em;
   text-transform: none;
 }
 body.site-page .cookie-notice p {
@@ -5481,15 +5481,15 @@ body.site-page .cookie-notice .cookie-actions button {
   color: #252825;
   font: 600 14px/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 14px !important;
-  letter-spacing: 0 !important;
+  letter-spacing: .022em !important;
   text-transform: none;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease;
 }
 body.site-page .cookie-notice .cookie-actions .cookie-accept {
-  background: #c91f27;
-  border-color: #c91f27;
+  background: #bf1e2e;
+  border-color: #bf1e2e;
   color: #ffffff;
 }
 body.site-page .cookie-notice .cookie-actions button:hover { background: #f0f2ee; border-color: #747b71; }
