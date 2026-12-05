@@ -1,6 +1,7 @@
 :root {
   --shop-red: #bf1e2e;
   --shop-ink: #161616;
+  --shop-underline-offset: 6px;
   --shop-line: #d5d6d1;
   --shop-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --shop-display: Oswald, "Arial Narrow", var(--shop-ui);
@@ -16,6 +17,11 @@ body.site-page, body.link-page {
 body :where(input, select, textarea, button) {
   letter-spacing: var(--control-tracking);
   word-spacing: .04em;
+}
+body :is(a, [data-cookie-settings]),
+body.site-page .service-book-link,
+body.site-page .cookie-notice a {
+  text-underline-offset: var(--shop-underline-offset);
 }
 html.menu-open { overflow: hidden; }
 .shop-header, .menu-bar { box-sizing: border-box; height: 72px; padding-inline: var(--shop-gutter); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: white; color: var(--shop-ink); }
@@ -44,7 +50,10 @@ html.menu-open { overflow: hidden; }
 .menu-links { display: block; width: 100%; margin: 0; }
 .menu-links a { display: flex; align-items: center; min-height: 56px; font-size: 21px; border-bottom: 1px solid var(--shop-line); }
 .menu-content .shop-pill { margin: clamp(18px,5vh,40px) 0 0; flex-shrink: 0; }
-@media (hover:hover) { :is(.shop-nav,.menu-links) a:hover { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; } }
+@media (hover:hover) {
+  :is(.shop-nav,.menu-links) a:hover { text-decoration-line: underline; }
+}
+:is(.shop-nav,.menu-links) a:focus-visible { text-decoration-line: underline; }
 @media (max-width: 1050px) {
   .shop-header,.menu-bar { height: 62px; grid-template-columns: 1fr auto; }
   .shop-header .shop-nav,.shop-header .header-estimate { display: none; }
@@ -78,7 +87,7 @@ footer.shop-footer { display: block; clear: both; width: 100%; box-sizing: borde
 .shop-footer a,.shop-footer button { color: #444844; font: inherit; text-decoration: none; }
 .foot-groups a,.foot-groups button { padding: 0; }
 .shop-footer button { background: transparent; border: 0; cursor: pointer; text-align: left; }
-.shop-footer [data-cookie-settings],.foot-groups a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.shop-footer [data-cookie-settings],.foot-groups a:hover { text-decoration: underline; }
 .foot-closing,.foot-brand { display: flex; align-items: center; gap: 12px; }
 .foot-closing { justify-content: space-between; border-top: 1px solid var(--shop-line); margin-top: 28px; padding-top: 18px; }
 .foot-credit { font-size: 12px; }
@@ -244,7 +253,7 @@ body.site-page-index .damage-step :is(.form-input,.form-select,.form-textarea) {
 /* Solid surfaces keep the masthead and hero legible with or without images. */
 #navbar.shop-header { background: #101010; border-bottom: 1px solid #292929; color: white; }
 #navbar :is(.shop-nav a,.shop-social a,.shop-toggle) { color: #fff; }
-#navbar .shop-nav [aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #de5866; }
+#navbar .shop-nav [aria-current] { text-decoration: underline; text-decoration-color: #de5866; }
 #navbar .header-estimate { background: #f4f4f4; color: #171717; }
 #navbar .header-estimate:is(:hover,:focus-visible) { background: #dcdcdc; }
 #navbar .header-estimate:active { background: #ccc; }
