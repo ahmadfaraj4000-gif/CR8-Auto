@@ -343,6 +343,7 @@ body.site-page .damage-step select.form-select {
     body.site-page #bookingCard select.form-select, #bookingCard select.form-select::picker(select) {
       appearance: base-select;
     }
+    #bookingCard select.form-select { align-items: center; align-content: center; }
     #bookingCard select.form-select::picker-icon { display: none; }
     #bookingCard select.form-select::picker(select) {
       box-sizing: border-box;
