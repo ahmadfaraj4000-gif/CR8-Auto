@@ -374,3 +374,25 @@ body.site-page .damage-step select.form-select {
     #bookingCard option:is(:hover,:focus-visible,:checked) { background-color: #efefed !important; }
   }
 }
+
+
+/* Frame the existing artwork around the car and wordmark on both surfaces. */
+:is(.shop-header,.menu-bar,.shop-footer) .brand-link img {
+  width: 112px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 5%;
+}
+@media (max-width: 1050px) {
+  :is(.shop-header,.menu-bar) .brand-link img { width: 96px; height: 38px; }
+}
+body.site-page-booking #bookingCard .booking-subtitle {
+  margin: 5px 0 0;
+  font: 550 16px/1.4 var(--shop-ui) !important;
+  color: #535653;
+}
+body.site-page-booking #bookingCard .form-label { color: #333633 !important; }
+body.site-page-booking #bookingCard .btn {
+  font: 650 16px/1.25 var(--shop-ui) !important;
+  letter-spacing: .015em !important;
+}
