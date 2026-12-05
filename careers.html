@@ -160,65 +160,6 @@
   </div>
 </footer>
 <!-- end footer -->
-<!-- ============ ESTIMATE MODAL ============ -->
-<div class="modal-overlay" id="estimateOverlay" onclick="if(event.target===this)closeModal('estimateOverlay')">
-  <div class="modal">
-    <div class="modal-header">
-      <div>
-        <div class="careers-utility-21">FREE ESTIMATE</div>
-        <div class="careers-utility-22">Request an Estimate</div>
-      </div>
-      <button class="modal-close" onclick="closeModal('estimateOverlay')"><i class="fas fa-times"></i></button>
-    </div>
-    <div class="modal-body">
-      <form id="estimateForm" onsubmit="submitEstimate(event)">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Your Name</label>
-            <input class="form-input" type="text" required placeholder="John Smith" id="eName"/>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Phone Number</label>
-            <input class="form-input" type="tel" required placeholder="(518) 000-0000" id="ePhone"/>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email Address</label>
-          <input class="form-input" type="email" placeholder="john@email.com" id="eEmail"/>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Vehicle (Year, Make, Model)</label>
-          <input class="form-input" type="text" required placeholder="e.g. 2019 Toyota Camry" id="eCar"/>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Type of Damage / Service Needed</label>
-          <select class="form-select" id="eService" required>
-            <option value="">Select a service...</option>
-            <option>Collision Damage Repair</option>
-            <option>Frame Straightening</option>
-            <option>Dent Removal</option>
-            <option>Panel Replacement</option>
-            <option>Painting & Refinishing</option>
-            <option>Glass Replacement</option>
-            <option>Rust Repair</option>
-            <option>Insurance Estimate</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Additional Details</label>
-          <textarea class="form-textarea" placeholder="Describe the damage or what you need..." id="eDetails"></textarea>
-        </div>
-        <button type="submit" class="btn btn-red careers-utility-23"><i class="fas fa-calculator"></i> Get an estimate</button>
-      </form>
-      <div class="form-success" id="estimateSuccess">
-        <i class="fas fa-check-circle"></i>
-        <p>Estimate request received! We'll call you within 1 business day.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- ============ BOOK MODAL ============ -->
 <div class="modal-overlay" id="bookOverlay" onclick="if(event.target===this)closeModal('bookOverlay')">
   <div class="modal careers-utility-24">
@@ -409,12 +350,7 @@ window.addEventListener('scroll', () => {
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // ===== MODALS =====
-function openEstimateModal() {
-  document.getElementById('estimateForm').style.display = 'block';
-  document.getElementById('estimateSuccess').style.display = 'none';
-  document.getElementById('estimateOverlay').classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
+function openEstimateModal() { location.href = 'index.html#damage-estimator'; }
 function openBookModal() {
   bookGoStep1(true);
   document.getElementById('bookOverlay').classList.add('active');
@@ -434,22 +370,7 @@ function closeModal(id) {
 }
 
 // ===== FORM SUBMISSIONS =====
-function submitEstimate(e) {
-  e.preventDefault();
-  const item = {
-    id: Date.now(),
-    date: new Date().toLocaleString(),
-    name: document.getElementById('eName').value,
-    phone: document.getElementById('ePhone').value,
-    email: document.getElementById('eEmail').value,
-    car: document.getElementById('eCar').value,
-    service: document.getElementById('eService').value,
-    details: document.getElementById('eDetails').value,
-  };
-  inquiries.push(item); save();
-  document.getElementById('estimateForm').style.display = 'none';
-  document.getElementById('estimateSuccess').style.display = 'block';
-}
+
 
 // ── Calendar booking state ──
 let calYear, calMonth, calSelectedDate = null, calSelectedTime = null;
