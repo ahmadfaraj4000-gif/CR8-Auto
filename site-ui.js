@@ -62,6 +62,7 @@
     nav.append(header.querySelector('#mobile-only-links').content.cloneNode(true));
     content.append(nav, header.querySelector('.header-estimate').cloneNode(true));
     content.append(header.querySelector('.shop-social').cloneNode(true));
+    content.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
     menu.append(bar, content);
     document.body.append(menu);
 
