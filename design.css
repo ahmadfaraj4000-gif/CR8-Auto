@@ -464,5 +464,5 @@ body.site-page-booking #bookingCard .btn {
   display: block;
   flex: 0 0 var(--menu-leading-space, 0px);
 }
-.shop-header .shop-social svg { width: 15.2px; height: 15.2px; }
+.shop-header .shop-social svg { width: 19px; height: 19px; }
 #shop-menu[open] .shop-social svg { width: 25.6px; height: 25.6px; }
