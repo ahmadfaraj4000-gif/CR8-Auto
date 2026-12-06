@@ -470,3 +470,14 @@ body.site-page-booking #bookingCard .btn {
 @media (min-width:1051px) {
   .header-controls {column-gap:8px}
 }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 1051px) and (hover: hover) and (pointer: fine) {
+  :is(.shop-header .shop-nav > a):hover:not(:focus-visible) {
+    color: color-mix(in srgb, var(--red, #bf1e2e) 65%, white) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
