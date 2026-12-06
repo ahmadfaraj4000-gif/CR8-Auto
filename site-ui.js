@@ -43,6 +43,24 @@
     const header = document.querySelector('.shop-header');
     const trigger = header.querySelector('.shop-toggle');
     const menu = document.createElement('dialog');
+    // Row-top coordinates in CSS pixels, measured from the visible viewport.
+    const rowPositions = [[667, 60], [750, 99], [812, 140], [844, 163], [932, 230]];
+    function alignFirstMenuRow() {
+      if (!menu.open) return;
+      const area = menu.querySelector('.menu-content');
+      const height = menu.getBoundingClientRect().height;
+      let top = rowPositions[0][1];
+      for (let i = 1; i < rowPositions.length; i++) {
+        const [low, start] = rowPositions[i - 1];
+        const [high, end] = rowPositions[i];
+        const fraction = Math.max(0, Math.min(1, (height - low) / (high - low)));
+        top += fraction * (end - start);
+      }
+      const space = Math.max(0, top - area.getBoundingClientRect().top);
+      area.style.setProperty('--menu-leading-space', space + 'px');
+    }
+    const rowObserver = new ResizeObserver(alignFirstMenuRow);
+    rowObserver.observe(menu);
     menu.id = 'shop-menu';
     menu.setAttribute('aria-label', 'Site menu');
     const bar = document.createElement('div');
@@ -81,6 +99,9 @@
       menu.classList.toggle('keyboard-open', event.detail === 0);
       alignClose();
       menu.showModal();
+      alignFirstMenuRow();
+      rowObserver.observe(menu.querySelector('.menu-content'), {box: 'border-box'});
+      menu.querySelector('.menu-content').scrollTop = 0;
       document.documentElement.classList.add('menu-open');
       trigger.setAttribute('aria-expanded', 'true');
       close.focus({ preventScroll: true });

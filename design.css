@@ -456,3 +456,13 @@ body.site-page-booking #bookingCard .btn {
   height: 3px;
   background: #a8171e;
 }
+
+/* Keep the first link at the shared viewport coordinate on every page. */
+#shop-menu[open] .menu-content { padding-top: 0; }
+#shop-menu[open] .menu-content::before {
+  content: "";
+  display: block;
+  flex: 0 0 var(--menu-leading-space, 0px);
+}
+.shop-header .shop-social svg { width: 15.2px; height: 15.2px; }
+#shop-menu[open] .shop-social svg { width: 25.6px; height: 25.6px; }
