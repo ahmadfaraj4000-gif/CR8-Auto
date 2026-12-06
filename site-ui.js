@@ -62,8 +62,8 @@
     nav.append(header.querySelector('#mobile-only-links').content.cloneNode(true));
     content.append(nav, header.querySelector('.header-estimate').cloneNode(true));
     content.append(header.querySelector('.shop-social').cloneNode(true));
-    content.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
     menu.append(bar, content);
+    menu.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
     document.body.append(menu);
 
     function alignClose() {
@@ -77,7 +77,8 @@
       trigger.setAttribute('aria-expanded', 'false');
       trigger.focus({ preventScroll: true });
     }
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', event => {
+      menu.classList.toggle('keyboard-open', event.detail === 0);
       alignClose();
       menu.showModal();
       document.documentElement.classList.add('menu-open');
@@ -89,6 +90,7 @@
     menu.addEventListener('click', event => { if (event.target.closest('a')) dismiss(); });
     menu.addEventListener('keydown', event => {
       if (event.key !== 'Tab') return;
+      menu.classList.add('keyboard-open');
       const controls = menu.querySelectorAll('a, button');
       const first = controls[0], last = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === first) {

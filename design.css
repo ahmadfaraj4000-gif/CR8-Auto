@@ -401,7 +401,7 @@ body.site-page-booking #bookingCard .btn {
   box-sizing: border-box;
   flex: none;
   width: min(84vw, 100%);
-  margin: clamp(12px, calc(10dvh - 38px), 44px) auto 0;
+  margin: 0 auto max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid #ccc;
   padding: 4px 0 0;
   color: inherit;
@@ -437,4 +437,22 @@ body.site-page-booking #bookingCard .btn {
 #shop-menu[open] .menu-credit a:focus-visible {
   outline: 2px solid #c3343d;
   outline-offset: 2px;
+}
+
+#shop-menu[open] .menu-content { min-height: 0; padding-bottom: clamp(12px, calc(10dvh - 38px), 44px); }
+#shop-menu[open] .menu-content::after { content: none; }
+
+#shop-menu .menu-close,
+#shop-menu .menu-close:focus {
+  appearance: none;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+#shop-menu.keyboard-open .menu-close:focus-visible::before,
+#shop-menu.keyboard-open .menu-close:focus-visible::after {
+  height: 3px;
+  background: #a8171e;
 }
