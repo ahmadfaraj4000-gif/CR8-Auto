@@ -533,7 +533,7 @@ window.addEventListener('DOMContentLoaded', function() {
 
       document.getElementById('bookStep2').style.display = 'none';
       document.getElementById('bookStepTitle').textContent = 'Appointment requested';
-      document.getElementById('bookSuccessMsg').textContent = (code ? 'Your $250 repair coupon was redeemed. ' : '') + 'Our team will contact you to confirm your appointment.';
+      document.getElementById('bookSuccessMsg').textContent = (code ? 'Your repair coupon was redeemed. Check your confirmation email for the discount. ' : '') + 'Our team will contact you to confirm your appointment.';
       document.getElementById('bookSuccess').style.display = 'block';
       window.dispatchEvent(new Event('cr8-booking-saved'));
       
