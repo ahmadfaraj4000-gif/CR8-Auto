@@ -483,3 +483,10 @@ body.site-page-booking #bookingCard .btn {
     opacity: 1 !important;
   }
 }
+
+#bookingCard #discountPanel summary { color: #aa192b; font-weight: 650; }
+#discountPanel p, #discountReview { font: 500 14px/1.45 var(--shop-ui); color: #484848; margin: 6px 0 10px; }
+#discountError:empty { display: none; }
+#discountPanel #discountError { color: #aa192b; }
+#discountReview:not([hidden]) { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+#editDiscount { color: #aa192b; font: inherit; font-weight: 650; white-space: nowrap; cursor: pointer; background: transparent; border: none; padding: 8px 0; }

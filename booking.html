@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta property="og:image" content="https://cr8autos.com/cr8-autos-storefront-sign.webp"/>
 <meta name="twitter:image" content="https://cr8autos.com/cr8-autos-storefront-sign.webp"/>
-<link rel="stylesheet" href="design.css?v=3f64777b0a95">
+<link rel="stylesheet" href="design.css?v=booking-coupon1">
 </head>
 <body class="site-page site-page-booking">
 
@@ -121,6 +121,13 @@
               </optgroup>
             </select>
           </div>
+          <details class="booking-notes" id="discountPanel">
+            <summary>Redeem discount code</summary>
+            <label class="form-label" for="discountCode">Discount code</label>
+            <input class="form-input" id="discountCode" inputmode="numeric" autocomplete="off" placeholder="6-digit code" aria-describedby="discountHelp discountError"/>
+            <p id="discountHelp">Use the email that received the code. We’ll redeem it when you request your appointment.</p>
+            <p id="discountError" role="alert"></p>
+          </details>
           <details class="booking-notes"><summary>Add notes (optional)</summary>
             <label class="form-label" for="bDetails">Notes</label>
             <textarea class="form-textarea" placeholder="Any additional information about your vehicle or the service needed..." id="bDetails" rows="2"></textarea>
@@ -132,6 +139,10 @@
 
         <!-- STEP 2: Calendar -->
         <div class="booking-utility-6" id="bookStep2">
+          <div id="discountReview" hidden>
+            <span id="discountLabel"></span>
+            <button type="button" id="editDiscount">Edit code</button>
+          </div>
           <div class="compact-date">
             <label class="form-label" for="appointmentDay">Preferred weekday</label>
             <input class="form-input" id="appointmentDay" type="date">
@@ -450,6 +461,23 @@ window.addEventListener('DOMContentLoaded', function() {
     renderCalendar();
   };
   
+  const discount = document.getElementById('discountCode');
+  const panel = document.getElementById('discountPanel');
+  const discountError = document.getElementById('discountError');
+  const review = document.getElementById('discountReview');
+  function editDiscount(message = '') {
+    window.bookGoStep1(false);
+    panel.open = true;
+    discountError.textContent = message;
+    discount.focus();
+  }
+  document.getElementById('editDiscount').onclick = () => editDiscount();
+  discount.oninput = () => { discountError.textContent = ''; };
+  panel.ontoggle = () => {
+    panel.querySelector('summary').textContent = !panel.open && discount.value.trim()
+      ? 'Discount code entered · Edit' : 'Redeem discount code';
+  };
+
   // Submit booking
   window.submitBook = async function() {
     if (!calSelectedDate || !calSelectedTime) {
@@ -479,7 +507,9 @@ window.addEventListener('DOMContentLoaded', function() {
         return;
       }
 
+      const code = discount.value.trim();
       const bookingPayload = {
+        ...(code ? { coupon_code: code } : {}),
         name: document.getElementById('bName').value.trim(),
         phone: document.getElementById('bPhone').value.trim(),
         email: document.getElementById('bEmail').value.trim(),
@@ -495,11 +525,15 @@ window.addEventListener('DOMContentLoaded', function() {
         .from('bookings')
         .insert([bookingPayload]);
       
+      if (error?.message?.includes('CR8_INVALID_COUPON')) {
+        editDiscount('We couldn’t redeem this code. Check the code and email, or clear it to book without a discount. Expired or used codes won’t work.');
+        return;
+      }
       if (error) throw error;
-      
+
       document.getElementById('bookStep2').style.display = 'none';
       document.getElementById('bookStepTitle').textContent = 'Appointment requested';
-      document.getElementById('bookSuccessMsg').textContent = 'Our team will contact you to confirm your appointment.';
+      document.getElementById('bookSuccessMsg').textContent = (code ? 'Your $250 repair coupon was redeemed. ' : '') + 'Our team will contact you to confirm your appointment.';
       document.getElementById('bookSuccess').style.display = 'block';
       window.dispatchEvent(new Event('cr8-booking-saved'));
       
@@ -515,6 +549,10 @@ window.addEventListener('DOMContentLoaded', function() {
   // Step functions
   window.bookGoStep1 = function(reset) {
     if (reset) {
+      discount.value = '';
+      discountError.textContent = '';
+      review.hidden = true;
+      panel.open = false;
       document.getElementById('bName').value = '';
       document.getElementById('bPhone').value = '';
       document.getElementById('bEmail').value = '';
@@ -545,6 +583,13 @@ window.addEventListener('DOMContentLoaded', function() {
       return;
     }
     
+    const code = discount.value.trim();
+    if (code && !/^[1-9][0-9]{5}$/.test(code)) {
+      editDiscount('Enter the six digits on your coupon or clear this field to continue.');
+      return;
+    }
+    review.hidden = !code;
+    document.getElementById('discountLabel').textContent = code ? 'Code ' + code + ' · Checked when you book' : '';
     document.getElementById('bookStep1').style.display = 'none';
     document.getElementById('bookStep2').style.display = 'block';
     document.getElementById('bookStepTitle').textContent = '2 of 2 · Choose a date and time';
@@ -616,6 +661,13 @@ window.addEventListener('DOMContentLoaded', function() {
   
   // Initialize
   window.bookGoStep1(true);
+  const linkedCode = new URLSearchParams(location.hash.slice(1)).get('coupon');
+  if (/^[1-9][0-9]{5}$/.test(linkedCode)) {
+    discount.value = linkedCode;
+    panel.open = true;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
   if (requestedService) {
     const serviceSelect = document.getElementById('bService');
     const requested = requestedService.toLowerCase();
