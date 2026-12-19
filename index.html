@@ -503,6 +503,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 <link rel="stylesheet" href="styles.css?v=20261205-flat1"/>
 <link rel="stylesheet" href="design.css?v=3f64777b0a95">
+<link rel="stylesheet" href="homepage-offer.css?v=1">
 </head>
 <body class="site-page site-page-index">
 
@@ -1100,5 +1101,17 @@ function submitContact(e) {
 
 
 <script src="site-ui.js?v=71dd744c5110" defer></script>
+<dialog id="home-offer" aria-labelledby="offer-title" aria-describedby="offer-description">
+  <div class="offer-body">
+    <button type="button" aria-label="Close offer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <h2 id="offer-title" tabindex="-1" autofocus></h2>
+    <p id="offer-description">Book your next visit with this code.</p>
+    <code></code>
+    <a class="shop-pill" href="booking.html">Book an Appointment</a>
+  </div>
+</dialog>
+<script src="homepage-offer.js?v=1" defer></script>
 </body>
 </html>
