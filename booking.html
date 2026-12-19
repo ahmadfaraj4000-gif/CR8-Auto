@@ -121,11 +121,12 @@
               </optgroup>
             </select>
           </div>
+          <div id="websiteOffers" hidden></div>
           <details class="booking-notes" id="discountPanel">
             <summary>Redeem discount code</summary>
             <label class="form-label" for="discountCode">Discount code</label>
-            <input class="form-input" id="discountCode" inputmode="numeric" autocomplete="off" placeholder="6-digit code" aria-describedby="discountHelp discountError"/>
-            <p id="discountHelp">Use the email that received the code. We’ll redeem it when you request your appointment.</p>
+            <input class="form-input" id="discountCode" autocomplete="off" placeholder="Enter your code" maxlength="20" aria-describedby="discountHelp discountError"/>
+            <p id="discountHelp">For emailed codes, use the email that received the code. We’ll redeem it when you request your appointment.</p>
             <p id="discountError" role="alert"></p>
           </details>
           <details class="booking-notes"><summary>Add notes (optional)</summary>
@@ -507,7 +508,7 @@ window.addEventListener('DOMContentLoaded', function() {
         return;
       }
 
-      const code = discount.value.trim();
+      const code = discount.value.trim().toUpperCase();
       const bookingPayload = {
         ...(code ? { coupon_code: code } : {}),
         name: document.getElementById('bName').value.trim(),
@@ -583,9 +584,9 @@ window.addEventListener('DOMContentLoaded', function() {
       return;
     }
     
-    const code = discount.value.trim();
-    if (code && !/^[1-9][0-9]{5}$/.test(code)) {
-      editDiscount('Enter the six digits on your coupon or clear this field to continue.');
+    const code = discount.value.trim().toUpperCase();
+    if (code && !/^(?:[1-9][0-9]{5}|[A-Z][A-Z0-9]{2,19})$/.test(code)) {
+      editDiscount('Enter a website code or the six digits on your coupon or clear this field to continue.');
       return;
     }
     review.hidden = !code;
@@ -661,6 +662,25 @@ window.addEventListener('DOMContentLoaded', function() {
   
   // Initialize
   window.bookGoStep1(true);
+  async function websiteOffers() {
+    const list = document.getElementById('websiteOffers');
+    try {
+      const { data, error } = await supabase.rpc('live_website_offers');
+      if (error || !data?.length) return;
+      for (const row of data) {
+        const amount = row.discount_type === 'percent' ? row.discount + '%' : '$' + row.discount;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'form-input';
+        button.style.cssText = 'cursor:pointer;margin-bottom:8px;height:auto;text-align:left;white-space:normal';
+        button.textContent = 'Apply ' + amount + ' off repairs · ' + row.code + ' · Through ' + row.valid_through + ' (ET)';
+        button.onclick = () => { discount.value = row.code; editDiscount(); };
+        list.appendChild(button);
+      }
+      list.hidden = false;
+    } catch { /* Booking remains available if promotions cannot load. */ }
+  }
+  websiteOffers();
   const linkedCode = new URLSearchParams(location.hash.slice(1)).get('coupon');
   if (/^[1-9][0-9]{5}$/.test(linkedCode)) {
     discount.value = linkedCode;
