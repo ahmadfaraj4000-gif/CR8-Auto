@@ -473,6 +473,13 @@ window.addEventListener('DOMContentLoaded', function() {
     discountError.textContent = message;
     discount.focus();
   }
+  function applyCoupon(code) {
+    discount.value = code;
+    panel.open = true;
+    discount.dispatchEvent(new Event('input',{bubbles:true}));
+    panel.scrollIntoView({block:'center'});
+  }
+  discount.addEventListener('apply-coupon', event => applyCoupon(event.detail));
   document.getElementById('editDiscount').onclick = () => editDiscount();
   discount.oninput = () => { discountError.textContent = ''; };
   panel.ontoggle = () => {
@@ -676,7 +683,7 @@ window.addEventListener('DOMContentLoaded', function() {
         button.className = 'form-input';
         button.style.cssText = 'cursor:pointer;margin-bottom:8px;height:auto;text-align:left;white-space:normal';
         button.textContent = 'Apply ' + amount + ' off repairs · ' + row.code + ' · Through ' + row.valid_through + ' (ET)';
-        button.onclick = () => { discount.value = row.code; editDiscount(); };
+        button.onclick = () => applyCoupon(row.code);
         list.appendChild(button);
       }
       list.hidden = false;
@@ -685,8 +692,7 @@ window.addEventListener('DOMContentLoaded', function() {
   websiteOffers();
   const linkedCode = new URLSearchParams(location.hash.slice(1)).get('coupon');
   if (linkedCode && /^(?:[1-9][0-9]{5}|[A-Z][A-Z0-9]{2,19})$/.test(linkedCode)) {
-    discount.value = linkedCode;
-    panel.open = true;
+    applyCoupon(linkedCode);
     history.replaceState(null, '', location.pathname + location.search);
   }
 
@@ -714,6 +720,6 @@ window.addEventListener('DOMContentLoaded', function() {
     <a class="shop-pill" href="booking.html">Book an Appointment</a>
   </div>
 </dialog>
-<script src="homepage-offer.js?v=1" defer></script>
+<script src="homepage-offer.js?v=2" defer></script>
 </body>
 </html>
